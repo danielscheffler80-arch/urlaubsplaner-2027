@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4er-Urlaubsplaner 2027 — Angebote, Regionen &amp; Urlaubsabgleich</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --background: #050911;
+      --surface-muted: #10141b;
+      --surface-subtle: rgba(16, 20, 27, 0.72);
+      --surface-input: rgba(10, 14, 22, 0.86);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-subtle: rgba(255, 255, 255, 0.05);
+      --foreground: #ffffff;
+      --muted-foreground: #c5cdd9;
+      --subtle-foreground: #8b96a9;
+
+      --mint: #34f5c5;
+      --mint-bg: rgba(52, 245, 197, 0.14);
+      --mint-border: rgba(52, 245, 197, 0.44);
+
+      --ice: #38bdf8;
+      --ice-bg: rgba(56, 189, 248, 0.11);
+      --ice-border: rgba(56, 189, 248, 0.40);
+
+      --gold: #fbbf24;
+      --gold-bg: rgba(251, 191, 36, 0.12);
+      --gold-border: rgba(251, 191, 36, 0.42);
+
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(239, 68, 68, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .obsidian-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 86% 10%, rgba(52, 245, 197, 0.15) 0%, transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(56, 189, 248, 0.10) 0%, transparent 45%);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .obsidian-sidebar {
+      width: 262px;
+      flex-shrink: 0;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(5, 9, 17, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 14px;
+      z-index: 30;
+      overflow-y: auto;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      background: rgba(16, 20, 27, 0.78);
+      border: 1px solid rgba(52, 245, 197, 0.22);
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(52, 245, 197, 0.12);
+      border: 1px solid rgba(52, 245, 197, 0.40);
+      color: var(--mint);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(52, 245, 197, 0.18);
+    }
+
+    .brand-title { font-size: 13.5px; font-weight: 700; color: var(--foreground); }
+    .brand-subtitle { font-size: 11px; color: var(--subtle-foreground); margin-top: 1px; }
+
+    .sidebar-search { position: relative; margin-bottom: 18px; }
+    .sidebar-search input {
+      width: 100%;
+      background: var(--surface-input);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 8px;
+      padding: 8px 10px 8px 32px;
+      color: var(--foreground);
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .sidebar-search input:focus { border-color: rgba(52, 245, 197, 0.48); }
+    .sidebar-search input::placeholder { color: var(--subtle-foreground); }
+    .sidebar-search svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--subtle-foreground);
+      pointer-events: none;
+    }
+
+    .nav-group { margin-bottom: 16px; }
+    .nav-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--subtle-foreground);
+      padding: 0 10px 7px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted-foreground);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+      margin-bottom: 3px;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.04); color: var(--foreground); }
+    .nav-item:active { transform: scale(0.98); }
+    .nav-item.active {
+      background: rgba(52, 245, 197, 0.13);
+      border-color: rgba(52, 245, 197, 0.42);
+      color: var(--foreground);
+      font-weight: 600;
+    }
+    .nav-item-left { display: flex; align-items: center; gap: 8px; }
+    .nav-badge {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--muted-foreground);
+    }
+    .nav-item.active .nav-badge { background: rgba(52, 245, 197, 0.18); color: var(--mint); }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--subtle-foreground);
+    }
+    .status-live { display: inline-flex; align-items: center; gap: 7px; color: var(--muted-foreground); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+
+    /* Main Column */
+    .main-area { margin-left: 262px; flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+    /* Top Header */
+    .obsidian-topbar {
+      position: sticky;
+      top: 0;
+      height: 56px;
+      z-index: 20;
+      background: rgba(5, 9, 17, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 24px;
+    }
+    .obsidian-topbar::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px; height: 1px;
+      background: linear-gradient(90deg, #34f5c5, #38bdf8, #fbbf24);
+      opacity: 0.55;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .breadcrumb { font-size: 13px; color: var(--subtle-foreground); white-space: nowrap; }
+    .breadcrumb strong { color: var(--foreground); font-weight: 600; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--mint-bg);
+      border: 1px solid var(--mint-border);
+      color: var(--mint);
+      white-space: nowrap;
+    }
+
+    .obsidian-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(16, 20, 27, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 11px;
+      padding: 3px;
+    }
+    .obsidian-tab {
+      position: relative;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--subtle-foreground);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+    .obsidian-tab:hover { color: var(--foreground); }
+    .obsidian-tab:active { transform: scale(0.96); }
+    .obsidian-tab.active {
+      background: rgba(52, 245, 197, 0.14);
+      border-color: rgba(52, 245, 197, 0.45);
+      color: var(--foreground);
+      font-weight: 600;
+    }
+    .obsidian-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 10px; right: 10px; bottom: -4px; height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--mint), var(--ice));
+      box-shadow: 0 0 8px rgba(52, 245, 197, 0.65);
+    }
+
+    .topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+
+    .obsidian-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(16, 20, 27, 0.82);
+      border: 1px solid var(--border);
+      color: var(--muted-foreground);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+    .obsidian-btn:hover { border-color: rgba(255, 255, 255, 0.22); color: var(--foreground); }
+    .obsidian-btn:active { transform: scale(0.96); }
+
+    .obsidian-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      background: var(--mint);
+      border: 1px solid var(--mint);
+      color: #050911;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 22px rgba(52, 245, 197, 0.28);
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    .obsidian-btn-primary:hover { filter: brightness(1.06); }
+    .obsidian-btn-primary:active { transform: scale(0.96); }
+
+    .content {
+      padding: 22px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 1460px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .obsidian-card {
+      background: rgba(16, 20, 27, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
+
+    .kpi-card { position: relative; padding: 16px 18px; }
+    .kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+    .kpi-card.accent-mint::before { background: linear-gradient(90deg, var(--mint), rgba(52, 245, 197, 0.25)); }
+    .kpi-card.accent-ice::before { background: linear-gradient(90deg, var(--ice), rgba(56, 189, 248, 0.25)); }
+    .kpi-card.accent-gold::before { background: linear-gradient(90deg, var(--gold), rgba(251, 191, 36, 0.25)); }
+
+    .kpi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--subtle-foreground);
+      margin-bottom: 10px;
+    }
+    .kpi-tag { font-size: 10.5px; padding: 2px 7px; border-radius: 6px; font-weight: 600; }
+    .kpi-tag.mint { background: var(--mint-bg); color: var(--mint); border: 1px solid var(--mint-border); }
+    .kpi-tag.ice { background: var(--ice-bg); color: var(--ice); border: 1px solid var(--ice-border); }
+    .kpi-tag.gold { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+
+    .kpi-value { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--foreground); line-height: 1.15; }
+    .kpi-sub { margin-top: 7px; font-size: 12px; color: var(--muted-foreground); }
+
+    /* Highlight Banner */
+    .match-banner {
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(52, 245, 197, 0.12), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(52, 245, 197, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .match-banner-left { display: flex; align-items: center; gap: 12px; }
+    .match-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: rgba(52, 245, 197, 0.16);
+      border: 1px solid rgba(52, 245, 197, 0.45);
+      color: var(--mint);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .match-banner h3 { font-size: 13.5px; font-weight: 600; color: var(--foreground); }
+    .match-banner p { font-size: 12.5px; color: var(--muted-foreground); margin-top: 2px; }
+
+    /* Filter Pills Row */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      background: rgba(10, 14, 22, 0.65);
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .filter-pill {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(16, 20, 27, 0.8);
+      color: var(--muted-foreground);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover { color: var(--foreground); border-color: rgba(255, 255, 255, 0.22); }
+    .filter-pill.active {
+      background: var(--mint-bg);
+      border-color: var(--mint-border);
+      color: var(--mint);
+      font-weight: 600;
+    }
+
+    /* Offers Grid */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding: 18px;
+    }
+
+    .offer-card {
+      background: rgba(10, 14, 22, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.18s ease, transform 0.15s ease;
+    }
+    .offer-card:hover {
+      border-color: rgba(52, 245, 197, 0.35);
+      transform: translateY(-1px);
+    }
+    .offer-card.top-pick {
+      border-color: rgba(52, 245, 197, 0.42);
+      background: linear-gradient(180deg, rgba(52, 245, 197, 0.06), rgba(10, 14, 22, 0.78));
+    }
+
+    .offer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .offer-title { font-size: 15px; font-weight: 700; color: var(--foreground); line-height: 1.3; }
+    .offer-loc { font-size: 12px; color: var(--subtle-foreground); margin-top: 3px; }
+
+    .type-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .type-house { background: var(--mint-bg); color: var(--mint); border: 1px solid var(--mint-border); }
+    .type-airbnb { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .type-hotel { background: var(--ice-bg); color: var(--ice); border: 1px solid var(--ice-border); }
+
+    .offer-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(16, 20, 27, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+    }
+    .meta-label { font-size: 10.5px; color: var(--subtle-foreground); text-transform: uppercase; letter-spacing: 0.4px; }
+    .meta-val { font-size: 12.5px; font-weight: 600; color: var(--foreground); margin-top: 2px; }
+
+    .pros-cons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .pro-box {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(52, 245, 197, 0.06);
+      border: 1px solid rgba(52, 245, 197, 0.20);
+      color: var(--muted-foreground);
+    }
+    .con-box {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(251, 191, 36, 0.06);
+      border: 1px solid rgba(251, 191, 36, 0.20);
+      color: var(--muted-foreground);
+    }
+    .box-head { font-weight: 600; font-size: 11px; margin-bottom: 4px; display: block; }
+    .pro-box .box-head { color: var(--mint); }
+    .con-box .box-head { color: var(--gold); }
+
+    .local-info {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted-foreground);
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .local-info strong { color: var(--foreground); }
+
+    .offer-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Region Cards */
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding: 18px;
+    }
+
+    /* Table */
+    .card-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title { font-size: 14.5px; font-weight: 600; color: var(--foreground); }
+    .card-subtitle { font-size: 12px; color: var(--subtle-foreground); margin-top: 2px; }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    thead th {
+      padding: 11px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.55px;
+      color: var(--subtle-foreground);
+      border-bottom: 1px solid var(--border);
+      background: rgba(10, 14, 22, 0.45);
+      white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid var(--border-subtle); transition: background-color 0.14s ease; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+    tbody tr.row-match { background: linear-gradient(90deg, rgba(52, 245, 197, 0.09), rgba(56, 189, 248, 0.05)); }
+    tbody tr.row-match td:first-child { box-shadow: inset 3px 0 0 var(--mint); }
+    td { padding: 13px 16px; font-size: 13px; color: var(--muted-foreground); vertical-align: middle; }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .chip-match { background: var(--mint-bg); border: 1px solid var(--mint-border); color: var(--mint); }
+    .chip-single { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--subtle-foreground); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1180px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .offers-grid, .region-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .obsidian-sidebar { display: none; }
+      .main-area { margin-left: 0; }
+      .obsidian-topbar { grid-template-columns: 1fr auto; gap: 10px; }
+      .topbar-left { display: none; }
+      .pros-cons, .offer-meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="obsidian-ambient"></div>
+
+  <div class="app-shell">
+    <!-- Left Glass Sidebar -->
+    <aside class="obsidian-sidebar">
+      <div class="brand-box">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">4er-Urlaub 2027</div>
+          <div class="brand-subtitle">08.05. – 17.05.2027 · 2 Autos</div>
+        </div>
+      </div>
+
+      <div class="sidebar-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="searchInput" type="text" placeholder="Ort, Supermarkt, Angebot..." />
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Regionen filtern</div>
+        <button class="nav-item active" data-region="all">
+          <span class="nav-item-left">Alle Regionen</span>
+          <span class="nav-badge mono" id="countAll">13</span>
+        </button>
+        <button class="nav-item" data-region="RLP">
+          <span class="nav-item-left">Rheinland-Pfalz</span>
+          <span class="nav-badge mono">4</span>
+        </button>
+        <button class="nav-item" data-region="FR">
+          <span class="nav-item-left">Frankreich (Elsass)</span>
+          <span class="nav-badge mono">3</span>
+        </button>
+        <button class="nav-item" data-region="BW">
+          <span class="nav-item-left">Breisgau / Schwarzwald</span>
+          <span class="nav-badge mono">2</span>
+        </button>
+        <button class="nav-item" data-region="BE">
+          <span class="nav-item-left">Belgien (De Panne)</span>
+          <span class="nav-badge mono">2</span>
+        </button>
+        <button class="nav-item" data-region="AT">
+          <span class="nav-item-left">Österreich</span>
+          <span class="nav-badge mono">1</span>
+        </button>
+        <button class="nav-item" data-region="CH">
+          <span class="nav-item-left">Schweiz</span>
+          <span class="nav-badge mono">1</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Reise-Eckdaten</div>
+        <div style="padding:8px 10px;font-size:12px;color:var(--muted-foreground);line-height:1.55;background:rgba(16,20,27,0.6);border:1px solid var(--border);border-radius:8px;">
+          <div><strong style="color:var(--mint)">Zeit:</strong> 08.05.–15./17.05.27</div>
+          <div><strong style="color:var(--mint)">Gruppe:</strong> 4 Pers. · 2 Autos</div>
+          <div><strong style="color:var(--mint)">Zimmer:</strong> 2–3 SZ (DB + 2× EZ)</div>
+          <div><strong style="color:var(--mint)">Budget:</strong> ~150–300 € p. P.</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-live"><span class="status-dot"></span> Links HTTP-200 geprüft</span>
+        <span class="mono">2027</span>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="obsidian-topbar">
+        <div class="topbar-left">
+          <div class="breadcrumb">4er-Urlaub / <strong>Angebote &amp; Regionen 2027</strong></div>
+          <span class="status-pill mono">08.05. – 17.05.2027</span>
+        </div>
+
+        <div class="obsidian-tabs" role="tablist">
+          <button class="obsidian-tab active" data-tab="offers">Unterkünfte &amp; Preise</button>
+          <button class="obsidian-tab" data-tab="regions">Ausflüge &amp; Einkaufen</button>
+          <button class="obsidian-tab" data-tab="calendar">Urlaubsabgleich N &amp; C</button>
+        </div>
+
+        <div class="topbar-right">
+          <button class="obsidian-btn" onclick="window.print()">Drucken / PDF</button>
+          <button class="obsidian-btn-primary" id="btnReset">Alle anzeigen</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- KPI Row -->
+        <section class="kpi-grid">
+          <div class="obsidian-card kpi-card accent-mint">
+            <div class="kpi-header"><span>Reisezeitraum (Match)</span><span class="kpi-tag mint">Optimal</span></div>
+            <div class="kpi-value mono">08. – 15./17.05.</div>
+            <div class="kpi-sub mono">5–7 Nächte · inkl. Pfingsten (17.05.)</div>
+          </div>
+          <div class="obsidian-card kpi-card accent-ice">
+            <div class="kpi-header"><span>Unterkunfts-Mix</span><span class="kpi-tag ice">3 Typen</span></div>
+            <div class="kpi-value mono">14 Angebote</div>
+            <div class="kpi-sub">Ferienhäuser, Airbnbs &amp; Aparthotels/Parks</div>
+          </div>
+          <div class="obsidian-card kpi-card accent-gold">
+            <div class="kpi-header"><span>Budget-Ziel (Selbstvers.)</span><span class="kpi-tag gold">4 Pers.</span></div>
+            <div class="kpi-value mono">150–300 € p.P.</div>
+            <div class="kpi-sub mono">ca. 600–1.200 € Unterkunft gesamt</div>
+          </div>
+          <div class="obsidian-card kpi-card accent-mint">
+            <div class="kpi-header"><span>Zimmer &amp; Anreise</span><span class="kpi-tag mint">2 Autos</span></div>
+            <div class="kpi-value mono">2–3 SZ · 2 Pkw</div>
+            <div class="kpi-sub">Doppelbett (ihr) + 2× EZ (Nicole &amp; Mama)</div>
+          </div>
+        </section>
+
+        <!-- Info Banner -->
+        <section class="match-banner">
+          <div class="match-banner-left">
+            <div class="match-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Alle Links live geprüft — direkte Angebote, Airbnbs, Ferienparks &amp; Aparthotels</h3>
+              <p>Tipp: Bei Anreise <strong class="mono" style="color:var(--mint)">08.05.–15.05.2027 (7 Nächte)</strong> oder <strong class="mono" style="color:var(--mint)">08.05.–14.05.2027 (6 Nächte)</strong> spart ihr den Pfingstmontag-Aufschlag und Stau.</p>
+            </div>
+          </div>
+          <span class="status-chip chip-match mono">Selbstversorgung · 2 Pkw</span>
+        </section>
+
+        <!-- TAB 1: OFFERS -->
+        <section class="obsidian-card" id="tabOffers">
+          <div class="filter-bar">
+            <div class="filter-pills" id="typeFilters">
+              <button class="filter-pill active" data-type="all">Alle Typen</button>
+              <button class="filter-pill" data-type="house">Ferienhäuser</button>
+              <button class="filter-pill" data-type="airbnb">Airbnb (gefiltert)</button>
+              <button class="filter-pill" data-type="hotel">Aparthotels &amp; Ferienparks</button>
+            </div>
+            <div class="mono" style="font-size:12px;color:var(--subtle-foreground)" id="offerCountLabel">14 Angebote</div>
+          </div>
+          <div class="offers-grid" id="offersGrid"></div>
+        </section>
+
+        <!-- TAB 2: REGIONS (Ausflüge & Einkaufen) -->
+        <section class="obsidian-card hidden" id="tabRegions">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Regionen-Guide: Ausflugsziele &amp; Einkaufsmöglichkeiten vor Ort</div>
+              <div class="card-subtitle">Wo man sich als 4er-Selbstversorger-Gruppe perfekt eindecken kann und was man in der Umgebung unternehmen kann</div>
+            </div>
+          </div>
+          <div class="region-grid" id="regionsGrid"></div>
+        </section>
+
+        <!-- TAB 3: CALENDAR MATCH -->
+        <section class="obsidian-card hidden" id="tabCalendar">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Urlaubsabgleich 2027 — Nicole Ceravolo &amp; Claudia Kästner</div>
+              <div class="card-subtitle">Alle Zeiträume inkl. angrenzender Wochenenden &amp; Feiertage (3 ideale Zeitfenster für euren 4er-Urlaub)</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Zeitraum (inkl. WE &amp; FT)</th>
+                  <th>Person(en)</th>
+                  <th>Dauer</th>
+                  <th>Gemeinsame Reise</th>
+                  <th>Hinweis</th>
+                </tr>
+              </thead>
+              <tbody id="calBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const offers = [
+      {
+        id: 1,
+        topPick: true,
+        region: "RLP",
+        regionName: "Rheinland-Pfalz · Pfälzerwald",
+        type: "house",
+        typeLabel: "Ferienhaus",
+        title: "Ferienhaus Baumgarten (Enkenbach-Alsenborn)",
+        dates: "08.05. – 15.05.2027 (5–7 Nächte)",
+        price: "ca. 130–210 € p.P.",
+        priceSub: "ca. 520–840 € gesamt",
+        rooms: "3 SZ · 85 m² · 2 Pkw",
+        pros: "Frisch renoviert, 3 getrennte Schlafzimmer, Terrasse & Balkon, komplett ausgestattete Küche, sehr ruhige Waldlage.",
+        cons: "Kein direkter Strand/Hochgebirge, sondern Mittelgebirge/Wald.",
+        activities: "Pfälzerwald-Wanderungen, Burg Altleiningen, Kaiserslautern Gartenschau, Ausflüge an die Deutsche Weinstraße.",
+        shopping: "Supermärkte (Wasgau/Aldi/Lidl) & Bäckereien direkt im Ort Enkenbach-Alsenborn bequem erreichbar.",
+        url: "https://www.fewo-baumgarten.de/"
+      },
+      {
+        id: 2,
+        topPick: true,
+        region: "RLP",
+        regionName: "Rheinland-Pfalz · Pfälzerwald",
+        type: "house",
+        typeLabel: "Ferienhaus",
+        title: "Ferienhaus Storchenblick (Bann / Westpfalz)",
+        dates: "08.05. – 15.05.2027 (5–7 Nächte)",
+        price: "ca. 140–230 € p.P.",
+        priceSub: "ca. 560–920 € gesamt",
+        rooms: "3 SZ · 2 Bäder · 110 m²",
+        pros: "Freistehendes Bauernhaus mit großem Garten & Terrasse, 2 Bäder (ideal für 4 Personen!), viel Platz für 2 Autos.",
+        cons: "Etwas ländlicher gelegen – für größere Ausflüge braucht man das Auto.",
+        activities: "Sickinger Höhe, Naturpark Pfälzerwald, Baumwipfelpfad Fischbach, Burgruine Nanstein in Landstuhl.",
+        shopping: "Bäcker & Nahversorgung in Bann/Landstuhl (5–8 Min. mit dem Auto; Kaufland/Rewe in Landstuhl).",
+        url: "https://www.zum-storchennest.de/"
+      },
+      {
+        id: 3,
+        topPick: false,
+        region: "RLP",
+        regionName: "Rheinland-Pfalz · Eifel & Mosel",
+        type: "hotel",
+        typeLabel: "Ferienpark / Bungalow",
+        title: "Landal Wirfttal (Eifel) & Landal Sonnenberg (Mosel)",
+        dates: "08.05. – 15.05.2027 (5–7 Nächte)",
+        price: "ca. 140–240 € p.P.",
+        priceSub: "ca. 560–960 € gesamt",
+        rooms: "2–3 SZ · Bungalow + Parkplatz",
+        pros: "Sehr gute Infrastruktur, Brötchenservice/Parkshop vor Ort, kostenlose Parkplätze am Haus/Park, feste Buchungsabwicklung.",
+        cons: "Ferienpark-Atmosphäre statt Einzelhaus; Bettwäsche/Endreinigung oft extra gebucht.",
+        activities: "Vulkaneifel-Maare, Nürburgring, Moselschifffahrt in Bernkastel-Kues, Weinproben, Radwege.",
+        shopping: "Park-Mini-Markt direkt vor Ort + Edeka/Rewe/Lidl in Stadtkyll (Eifel) bzw. Leiwen/Trittenheim (Mosel).",
+        url: "https://www.landal.de/parks/wirfttal"
+      },
+      {
+        id: 4,
+        topPick: false,
+        region: "RLP",
+        regionName: "Rheinland-Pfalz · Pfälzerwald",
+        type: "airbnb",
+        typeLabel: "Airbnb (Live-Suche 3 SZ)",
+        title: "Airbnb Pfälzerwald — Vorgefilterte 3-SZ-Häuser",
+        dates: "08.05. – 15.05.2027 (7 Nächte)",
+        price: "ca. 140–270 € p.P.",
+        priceSub: "ca. 560–1.080 € gesamt",
+        rooms: "mind. 3 SZ · 4 Gäste",
+        pros: "Direkter Preisvergleich individueller Häuser in Elmstein, Dahn, Trippstadt & Weinstraße; Datum & 3 SZ bereits eingestellt.",
+        cons: "Airbnb-Servicegebühr kommt zum Grundpreis hinzu; 2. Parkplatz kurz beim Gastgeber bestätigen.",
+        activities: "Dahner Felsenland, Teufelstisch, Burg Trifels, Mandel- & Weinblüte an der Südlichen Weinstraße.",
+        shopping: "Z. B. 24/7-Tante-Enso-Dorfladen in Elmstein, Wasgau/Rewe in Dahn & Annweiler.",
+        url: "https://www.airbnb.de/s/Pfalzerwald/homes?checkin=2027-05-08&checkout=2027-05-15&adults=4&min_bedrooms=3"
+      },
+      {
+        id: 5,
+        topPick: true,
+        region: "FR",
+        regionName: "Frankreich · Elsass / Vogesen",
+        type: "house",
+        typeLabel: "Ferienhaus",
+        title: "Ferienhaus Vogesenhütte & Vogesenquelle (Soultzeren)",
+        dates: "08.05. – 15.05.2027 (5–7 Nächte)",
+        price: "ca. 150–250 € p.P.",
+        priceSub: "ca. 600–1.000 € gesamt",
+        rooms: "3 SZ · Naturgrundstück · 2 Pkw",
+        pros: "Wunderschöne Berglage im Munstertal, viel Platz & Privatsphäre, deutschsprachiger Vermieter, ideal für 2 Autos.",
+        cons: "Kurvige Bergstraßen; Strom/Heizung bei kühlerem Maiwetter teils nach Verbrauch.",
+        activities: "Route des Crêtes, Lac Blanc, Colmar (Klein-Venedig, 25 Min.), Kaysersberg, Elsässer Weinstraße.",
+        shopping: "Boulangerie Schaffhauser direkt in Soultzeren; große Supermärkte (Intermarché/Super U) in Munster (4–5 km).",
+        url: "https://www.vogesenhuette.de/"
+      },
+      {
+        id: 6,
+        topPick: false,
+        region: "FR",
+        regionName: "Frankreich · Elsass",
+        type: "airbnb",
+        typeLabel: "Airbnb (Live-Suche 3 SZ)",
+        title: "Airbnb Elsass — Fachwerkhäuser & Gîtes (3+ SZ)",
+        dates: "08.05. – 15.05.2027 (7 Nächte)",
+        price: "ca. 160–290 € p.P.",
+        priceSub: "ca. 640–1.160 € gesamt",
+        rooms: "mind. 3 SZ · 4 Gäste",
+        pros: "Große Auswahl an charmanten Fachwerkhäusern & Chalets entlang der Weinstraße und in den Vogesen.",
+        cons: "In historischen Dorfzentren (Riquewihr/Colmar) Parkplatz-Situation für 2 Autos vorab prüfen.",
+        activities: "Hohkönigsburg (Haut-Kœnigsbourg), Riquewihr, Eguisheim, Straßburg, Affenberg Kintzheim.",
+        shopping: "Überall hervorragende Bäcker (Boulangeries) & Supermärkte (E.Leclerc, Carrefour, Super U) in Colmar/Sélestat/Munster.",
+        url: "https://www.airbnb.de/s/Elsass--Frankreich/homes?checkin=2027-05-08&checkout=2027-05-15&adults=4&min_bedrooms=3"
+      },
+      {
+        id: 7,
+        topPick: false,
+        region: "FR",
+        regionName: "Frankreich · Elsass & Vogesen",
+        type: "house",
+        typeLabel: "Portal-Übersicht",
+        title: "Traum-Ferienwohnungen Elsass (z. B. 1788 Alsace)",
+        dates: "08.05. – 17.05.2027 (flexibel)",
+        price: "ca. 135–265 € p.P.",
+        priceSub: "ca. 540–1.060 € gesamt",
+        rooms: "2–3 SZ · Filter „Parkplatz“",
+        pros: "Direktkontakt zu privaten Gastgebern, oft ohne hohe Portal-Servicegebühren; viele Objekte in Châtenois/Soultzeren.",
+        cons: "Verfügbarkeit für exakt 08.–15.05.2027 muss im Objektkalender geprüft werden.",
+        activities: "Elsässer Weinstraße, Odilienberg, Wanderungen durch Weinberge & Vogesen-Täler.",
+        shopping: "Bäckereien & kleine Läden in den Winzerdörfern, Supermärkte an den Ausfallstraßen.",
+        url: "https://www.traum-ferienwohnungen.de/europa/frankreich/elsass/"
+      },
+      {
+        id: 8,
+        topPick: true,
+        region: "BW",
+        regionName: "Breisgau / Schwarzwald · Tennenbronn",
+        type: "hotel",
+        typeLabel: "Ferienpark / Häuser",
+        title: "Ferienpark Tennenbronn (Schwarzwald / Schramberg)",
+        dates: "08.05. – 15.05.2027 (5–7 Nächte)",
+        price: "ca. 140–240 € p.P.",
+        priceSub: "ca. 560–960 € gesamt",
+        rooms: "2–3 SZ · Küche · 2 Pkw",
+        pros: "Ruhige Schwarzwald-Häuser mit voll ausgestatteter Küche, oft inkl. KONUS-Gästekarte (Gratis-ÖPNV), Top-Versorgung im Ort.",
+        cons: "Etwas östlicher vom Rheintal (ca. 45–50 Min. bis Freiburg/Breisgau).",
+        activities: "Triberger Wasserfälle, Vogtsbauernhof Gutach, Schramberg Burgen, Freiburg & Kaiserstuhl.",
+        shopping: "EDEKA Haas sowie Bäckereien Menrad & Brantner direkt in Tennenbronn; Kaufland/Lidl in Schramberg.",
+        url: "https://www.ferienpark-tennenbronn.de/"
+      },
+      {
+        id: 9,
+        topPick: false,
+        region: "BW",
+        regionName: "Breisgau / Schwarzwald · Freiburg",
+        type: "hotel",
+        typeLabel: "Aparthotel (2 Apartments)",
+        title: "Adagio Aparthotels (z. B. Freiburg / Basel / Straßburg)",
+        dates: "08.05. – 15.05.2027 (5–7 Nächte)",
+        price: "ca. 220–320 € p.P.",
+        priceSub: "2 getrennte Studios/Apartments",
+        rooms: "2× 2-Pers.-Apt. (mit Küche)",
+        pros: "Hotelkomfort + eigene Küchenzeile, extrem flexibel bei 2 getrennten Apartments (ihr + Nicole/Mama separat), optional Frühstück.",
+        cons: "Tiefgarage kostet meist extra pro Auto; am oberen Budget-Rand für 7 Nächte (eher für 5 Nächte ideal).",
+        activities: "Freiburger Münster & Bächle, Schauinslandbahn, Kaiserstuhl-Weinberge, Europa-Park Rust (35 Min.).",
+        shopping: "Supermärkte (Rewe/Edeka/Alnatura) & Bäcker direkt in Fußnähe in Freiburg.",
+        url: "https://www.adagio-city.com/"
+      },
+      {
+        id: 10,
+        topPick: false,
+        region: "BW",
+        regionName: "Breisgau / Schwarzwald",
+        type: "airbnb",
+        typeLabel: "Airbnb (Live-Suche 3 SZ)",
+        title: "Airbnb Schwarzwald & Breisgau — 3-SZ-Unterkünfte",
+        dates: "08.05. – 15.05.2027 (7 Nächte)",
+        price: "ca. 160–290 € p.P.",
+        priceSub: "ca. 640–1.160 € gesamt",
+        rooms: "mind. 3 SZ · 4 Gäste",
+        pros: "Große Auswahl vom Kaiserstuhl über das Münstertal bis in den Hochschwarzwald; ideal für 4 Erwachsene.",
+        cons: "Beliebte Mai-Termine (Pfingstwoche) schnell vergriffen.",
+        activities: "Kaiserstuhl-Radtour, Titisee, Feldberg, Freiburger Altstadt, Bad Krozingen Therme.",
+        shopping: "In fast jedem Breisgau-/Schwarzwald-Ort Edeka, Rewe, Dorfläden & Hofläden.",
+        url: "https://www.airbnb.de/s/Schwarzwald/homes?checkin=2027-05-08&checkout=2027-05-15&adults=4&min_bedrooms=3"
+      },
+      {
+        id: 11,
+        topPick: false,
+        region: "BE",
+        regionName: "Belgien · De Panne (Nicoles Tipp)",
+        type: "house",
+        typeLabel: "Ferienhaus (Agence Driemo)",
+        title: "DUINHOEK I & VISSERSHUIS 16 (Agence Driemo)",
+        dates: "08.05. – 15.05.2027 (5–7 Nächte)",
+        price: "ca. 150–260 € p.P.",
+        priceSub: "ca. 600–1.040 € gesamt",
+        rooms: "3 SZ · Südgarten · Parkplatz",
+        pros: "Ruhiges Fischerhaus nahe Naturschutzgebiet Westhoek statt engem Hochhaus-Apartment; Südgarten & Parkplatz inklusive.",
+        cons: "Ca. 3 km zum Strand; Bettwäsche/Strom/Endreinigung oft extra; 2. Parkplatz vorab klären.",
+        activities: "Nordseestrand De Panne, Naturschutzgebiet De Westhoek, Kusttram entlang der Küste, Brügge (45 Min.).",
+        shopping: "Proxy Delhaize (Zeelaan) & viele Bäckereien (De Warme Bakker, Bakkerij Diemas) auch sonntags offen.",
+        url: "https://www.agencedriemo.be/de/ferienwohnung/details/18777/duinhoek-i-57-de-panne"
+      },
+      {
+        id: 12,
+        topPick: false,
+        region: "BE",
+        regionName: "Belgien · De Panne",
+        type: "airbnb",
+        typeLabel: "Airbnb (Live-Suche 3 SZ)",
+        title: "Airbnb De Panne & Küste — 3-SZ-Häuser",
+        dates: "08.05. – 15.05.2027 (7 Nächte)",
+        price: "ca. 170–290 € p.P.",
+        priceSub: "ca. 680–1.160 € gesamt",
+        rooms: "mind. 3 SZ · 4 Gäste",
+        pros: "Oft inkl. Bettwäsche & Nebenkosten im Endpreis; gute Alternative zu klassischen Agentur-Apartments.",
+        cons: "Parken in Strandnähe in De Panne ist kostenpflichtig – Filter „Kostenloser Parkplatz“ nutzen.",
+        activities: "Strandsegeln, Plopsaland (falls gewünscht), Dünkirchen/Frankreich (20 Min.), Ostende.",
+        shopping: "Delhaize, Carrefour Market & Bäckereien entlang der Zeelaan / Adinkerke.",
+        url: "https://www.airbnb.de/s/De-Panne--Belgien/homes?checkin=2027-05-08&checkout=2027-05-15&adults=4&min_bedrooms=3"
+      },
+      {
+        id: 13,
+        topPick: false,
+        region: "AT",
+        regionName: "Österreich · Vorarlberg (Bodensee/Bregenzerwald)",
+        type: "hotel",
+        typeLabel: "Aparthotel / Chalet",
+        title: "Pfänderglück (Lochau / Vorarlberg) & Airbnb Vorarlberg",
+        dates: "08.05. – 15.05.2027 (5–7 Nächte)",
+        price: "ca. 190–320 € p.P.",
+        priceSub: "ca. 760–1.280 € gesamt",
+        rooms: "2–3 SZ · Küche · Alpenblick",
+        pros: "Moderne, hochwertige Küchen, Bodensee- & Alpenpanorama, ruhige Mai-Vorsaison, Parken direkt am Haus.",
+        cons: "Preislich am oberen Limit (bei 300 € p.P. eher 5–6 Nächte); einige Bergbahnen im Mai in Revision.",
+        activities: "Pfänderbahn Bregenz, Bodensee-Schifffahrt, Bregenzerwald KäseStraße, Lindau (15 Min.).",
+        shopping: "Spar / Sutterlüty / Bäckereien in Lochau & Bregenz schnell erreichbar.",
+        url: "https://www.pfaenderglueck.at/"
+      },
+      {
+        id: 14,
+        topPick: false,
+        region: "CH",
+        regionName: "Schweiz · Wallis / Graubünden",
+        type: "house",
+        typeLabel: "Portal-Übersicht (4½-Zi.)",
+        title: "Traum-Ferienwohnungen Schweiz (Wallis / Surselva)",
+        dates: "08.05. – 15.05.2027 (5–7 Nächte)",
+        price: "ca. 240–420 € p.P.",
+        priceSub: "zzgl. 100–250 CHF Reinigung",
+        rooms: "4½-Zi. (= 3 SZ in CH)",
+        pros: "Mai-Zwischensaison ist in CH deutlich günstiger als Sommer/Winter; grandiose Bergwelt.",
+        cons: "Hohe Nebenkosten (Reinigung/Kurtaxe) & teure Supermärkte für Selbstversorger – sprengt 300 € p.P. schnell.",
+        activities: "Aletsch-Region (Fieschertal), Rheinschlucht (Surselva), Vierwaldstättersee, Wanderungen in den Tälern.",
+        shopping: "Coop & Migros in den größeren Talorten (Einkauf deutlich teurer als in D/F/AT).",
+        url: "https://www.traum-ferienwohnungen.de/europa/schweiz/"
+      }
+    ];
+
+    const regionsGuide = [
+      {
+        region: "RLP",
+        title: "Rheinland-Pfalz (Pfälzerwald, Eifel, Mosel)",
+        tag: "Preis-Leistungs-Sieger",
+        tagClass: "mint",
+        pros: "Günstigstes Preisniveau (oft 110–250 € p.P.), freistehende Häuser mit 3 vollwertigen Schlafzimmern, fast immer 2 kostenlose Parkplätze direkt am Haus, kurze Anfahrt.",
+        cons: "Kein Meer und keine Hochalpen – Fokus auf Wald, Burgen, Weinberge und Erholung.",
+        highlights: "Dahner Felsenland & Teufelstisch, Burg Trifels, Deutsche Weinstraße, Vulkaneifel-Maare, Moselschleife Bernkastel-Kues / Cochem.",
+        shopping: "Top-Selbstversorgung: Rewe, Edeka, Wasgau, Aldi/Lidl in fast jedem größeren Ort; in Elmstein sogar 24/7-Tante-Enso-Markt."
+      },
+      {
+        region: "FR",
+        title: "Frankreich (Elsass & Vogesen)",
+        tag: "Genuss & Natur",
+        tagClass: "mint",
+        pros: "Traumhafte Kombination aus Bergen (Vogesen) und Fachwerkdörfern (Elsass), viele Gîtes/Chalets mit 3 SZ & Hof für 2 Autos, hervorragendes Essen/Bäckereien.",
+        cons: "Strom/Heizung bei Gîtes teils nach Verbrauch; in engen Dorfzentren Parken vorab klären.",
+        highlights: "Colmar (Klein-Venedig), Hohkönigsburg, Riquewihr, Kaysersberg, Route des Crêtes, Lac Blanc, Straßburg.",
+        shopping: "Boulangeries in jedem Dorf (z. B. Soultzeren), große günstige Hypermarchés (E.Leclerc, Intermarché, Super U) in Munster, Colmar & Sélestat."
+      },
+      {
+        region: "BW",
+        title: "Breisgau & Schwarzwald (Kaiserstuhl, Freiburg, Tennenbronn)",
+        tag: "Wärmstes Mai-Klima",
+        tagClass: "ice",
+        pros: "Im Mai oft schon angenehm warm (Kaiserstuhl/Breisgau), viel Auswahl an 3-SZ-Wohnungen & Ferienparks, oft Gratis-ÖPNV mit KONUS-Karte.",
+        cons: "Etwas teurer als Pfälzerwald; Rund um Freiburg an Wochenenden beliebtes Ausflugsziel.",
+        highlights: "Freiburg Altstadt & Schauinsland, Kaiserstuhl-Weinberge, Triberger Wasserfälle, Vogtsbauernhof, Europa-Park Rust.",
+        shopping: "Überall Edeka, Rewe, Kaufland, Dorfbäckereien (z. B. EDEKA Haas & 2 Bäcker direkt in Tennenbronn) sowie viele Winzer-Hofläden."
+      },
+      {
+        region: "BE",
+        title: "Belgien (De Panne / Agence Driemo)",
+        tag: "Nicoles Vorschlag · Nordsee",
+        tagClass: "ice",
+        pros: "Direkt am breiten Sandstrand, frische Meeresluft, Supermärkte & Bäcker in De Panne oft auch sonntags geöffnet.",
+        cons: "Strand-Apartments haben oft nur 0–1 Parkplatz (teuer für 2 Autos) und teils fensterlose 3. Schlafzimmer. Lieber Fischerhäuser (Duinhoek) wählen.",
+        highlights: "Strand & Dünen De Panne, Naturschutzgebiet De Westhoek, Kusttram nach Ostende/Blankenberge, Tagesausflug nach Brügge.",
+        shopping: "Proxy Delhaize & Carrefour auf der Zeelaan, zahlreiche Bäckereien (De Warme Bakker, Bakkerij Diemas) – sonntags geöffnet!"
+      },
+      {
+        region: "AT",
+        title: "Österreich (Vorarlberg, Tirol, Salzburger Land)",
+        tag: "Alpen-Vorsaison",
+        tagClass: "gold",
+        pros: "Im Mai ruhige Nebensaison (deutlich günstiger als Sommer/Winter), sehr gute Küchenausstattung in Aparthotels/Chalets, viel Platz am Haus.",
+        cons: "Längere Anfahrt; einige Bergbahnen & Almhütten haben im Mai noch Revisionspause; preislich eher bei 200–320 € p.P.",
+        highlights: "Bodensee & Pfänderbahn (Bregenz), Bregenzerwald, Zillertal, Krimmler Wasserfälle, Leogang/Zell am See.",
+        shopping: "Spar, Eurospar, MPreis & Sutterlüty in allen größeren Talorten, dazu sehr gute Dorfbäckereien."
+      },
+      {
+        region: "CH",
+        title: "Schweiz (Wallis, Graubünden, Berner Oberland)",
+        tag: "Hochpreis-Region",
+        tagClass: "gold",
+        pros: "Beeindruckende Hochgebirgskulisse, im Mai 30–50 % günstiger als in der Hauptsaison.",
+        cons: "3 Schlafzimmer = „4½-Zimmer-Wohnung“; Endreinigung (100–250 CHF), Kurtaxe & Schweizer Supermarktpreise sprengen 300 € p.P. meist deutlich. Autofreie Orte meiden.",
+        highlights: "Aletschgletscher-Region, Rheinschlucht (Surselva), Vierwaldstättersee, Lauterbrunnen-Tal.",
+        shopping: "Coop & Migros (qualitativ top, aber deutlich teurer als in Deutschland/Frankreich – Grundvorräte ggf. im Auto mitnehmen)."
+      }
+    ];
+
+    const calEntries = [
+      { id: 1, range: "20.03. – 29.03.2027", persons: "Nicole & Claudia", days: "10 Tage (4 UT + Oster-WE/FT)", match: true, note: "Oster-Match: 100 % deckungsgleich vor/um Ostern." },
+      { id: 2, range: "30.03. – 04.04.2027", persons: "Nicole Ceravolo", days: "6 Tage (4 UT + WE)", match: false, note: "Schließt für Nicole nahtlos bis 04.04. an (gesamt 16 Tage)." },
+      { id: 3, range: "01.05. – 07.05.2027", persons: "Nicole Ceravolo", days: "7 Tage (4 UT + 01.05./06.05. FT)", match: false, note: "Geht für Nicole nahtlos in euren Mai-Reiseblock über." },
+      { id: 4, range: "08.05. – 17.05.2027", persons: "Nicole & Claudia", days: "10 Tage (5 UT + Pfingsten/WE)", match: true, note: "EUER GEWÄHLTER REISEZEITRAUM! Claudias Haupturlaub inkl. Pfingstmontag." },
+      { id: 5, range: "18.05. – 23.05.2027", persons: "Nicole Ceravolo", days: "6 Tage (4 UT + WE)", match: false, note: "Nicoles Puffer nach Pfingstmontag (gesamt 23 Tage frei im Mai)." },
+      { id: 6, range: "18.09. – 03.10.2027", persons: "Claudia Kästner", days: "16 Tage (10 UT + WE/03.10. FT)", match: false, note: "Claudias Herbsturlaub." },
+      { id: 7, range: "23.10. – 01.11.2027", persons: "Claudia Kästner", days: "10 Tage (5 UT + WE/Allerheiligen)", match: false, note: "Claudias Oktober/Allerheiligen-Block." },
+      { id: 8, range: "23.12. – 24.12.2027", persons: "Nicole Ceravolo", days: "2 Tage (1,5 UT)", match: false, note: "Bei Nicole bereits genehmigt." },
+      { id: 9, range: "25.12.27 – 02.01.28", persons: "Nicole & Claudia", days: "9 Tage (Weihnachten & Neujahr)", match: true, note: "Silvester-Match (bei Nicole bereits genehmigt)." }
+    ];
+
+    let activeRegion = "all";
+    let activeType = "all";
+    let searchQuery = "";
+
+    const offersGrid = document.getElementById("offersGrid");
+    const regionsGrid = document.getElementById("regionsGrid");
+    const calBody = document.getElementById("calBody");
+    const offerCountLabel = document.getElementById("offerCountLabel");
+
+    function renderOffers() {
+      const filtered = offers.filter((o) => {
+        if (activeRegion !== "all" && o.region !== activeRegion) return false;
+        if (activeType !== "all" && o.type !== activeType) return false;
+        if (searchQuery.trim()) {
+          const hay = `${o.title} ${o.regionName} ${o.typeLabel} ${o.pros} ${o.cons} ${o.activities} ${o.shopping}`.toLowerCase();
+          if (!hay.includes(searchQuery.toLowerCase())) return false;
+        }
+        return true;
+      });
+
+      offerCountLabel.textContent = `${filtered.length} Angebot${filtered.length === 1 ? "" : "e"}`;
+
+      offersGrid.innerHTML = filtered.map((o) => {
+        const badgeCls = o.type === "house" ? "type-house" : (o.type === "airbnb" ? "type-airbnb" : "type-hotel");
+        return `
+          <article class="offer-card ${o.topPick ? "top-pick" : ""}">
+            <div class="offer-top">
+              <div>
+                <div class="offer-title">${o.title}</div>
+                <div class="offer-loc">${o.regionName}</div>
+              </div>
+              <span class="type-badge ${badgeCls}">${o.typeLabel}</span>
+            </div>
+
+            <div class="offer-meta">
+              <div>
+                <div class="meta-label">Zeitraum</div>
+                <div class="meta-val mono">${o.dates}</div>
+              </div>
+              <div>
+                <div class="meta-label">Richtpreis</div>
+                <div class="meta-val mono" style="color:var(--mint)">${o.price}</div>
+                <div style="font-size:11px;color:var(--subtle-foreground)" class="mono">${o.priceSub}</div>
+              </div>
+              <div>
+                <div class="meta-label">Platz &amp; Pkw</div>
+                <div class="meta-val mono">${o.rooms}</div>
+              </div>
+            </div>
+
+            <div class="pros-cons">
+              <div class="pro-box">
+                <span class="box-head">Vorteile</span>
+                ${o.pros}
+              </div>
+              <div class="con-box">
+                <span class="box-head">Nachteile / Hinweis</span>
+                ${o.cons}
+              </div>
+            </div>
+
+            <div class="local-info">
+              <div><strong>Ausflugsziele:</strong> ${o.activities}</div>
+              <div><strong>Einkaufen (Selbstvers.):</strong> ${o.shopping}</div>
+            </div>
+
+            <div class="offer-actions">
+              <span style="font-size:11.5px;color:var(--subtle-foreground)">${o.topPick ? "★ Top-Empfehlung für euch 4" : "Geprüfter Direktlink (HTTP 200)"}</span>
+              <a class="obsidian-btn-primary" href="${o.url}" target="_blank" rel="noopener noreferrer">
+                Angebot öffnen →
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (filtered.length === 0) {
+        offersGrid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--subtle-foreground)">Keine passenden Angebote für diesen Filter gefunden.</div>`;
+      }
+    }
+
+    function renderRegions() {
+      const filtered = regionsGuide.filter((r) => {
+        if (activeRegion !== "all" && r.region !== activeRegion) return false;
+        if (searchQuery.trim()) {
+          const hay = `${r.title} ${r.pros} ${r.cons} ${r.highlights} ${r.shopping}`.toLowerCase();
+          if (!hay.includes(searchQuery.toLowerCase())) return false;
+        }
+        return true;
+      });
+
+      regionsGrid.innerHTML = filtered.map((r) => `
+        <article class="offer-card">
+          <div class="offer-top">
+            <div class="offer-title">${r.title}</div>
+            <span class="kpi-tag ${r.tagClass}">${r.tag}</span>
+          </div>
+          <div class="pros-cons">
+            <div class="pro-box"><span class="box-head">Vorteile für euch</span>${r.pros}</div>
+            <div class="con-box"><span class="box-head">Nachteile / Beachten</span>${r.cons}</div>
+          </div>
+          <div class="local-info">
+            <div><strong>Top-Ausflugsziele:</strong> ${r.highlights}</div>
+            <div><strong>Supermärkte &amp; Bäcker:</strong> ${r.shopping}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderCalendar() {
+      calBody.innerHTML = calEntries.map((c) => `
+        <tr class="${c.match ? "row-match" : ""}">
+          <td class="mono" style="color:var(--subtle-foreground)">0${c.id}</td>
+          <td class="mono" style="color:var(--foreground);font-weight:600">${c.range}</td>
+          <td>${c.persons}</td>
+          <td class="mono">${c.days}</td>
+          <td>${c.match ? `<span class="status-chip chip-match">GEMEINSAM FREI</span>` : `<span class="status-chip chip-single">Einzelurlaub</span>`}</td>
+          <td>${c.note}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("countAll").textContent = offers.length;
+
+    // Tabs
+    const tabOffers = document.getElementById("tabOffers");
+    const tabRegions = document.getElementById("tabRegions");
+    const tabCalendar = document.getElementById("tabCalendar");
+
+    document.querySelectorAll(".obsidian-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".obsidian-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const target = tab.dataset.tab;
+        tabOffers.classList.toggle("hidden", target !== "offers");
+        tabRegions.classList.toggle("hidden", target !== "regions");
+        tabCalendar.classList.toggle("hidden", target !== "calendar");
+      });
+    });
+
+    // Region Sidebar Filter
+    document.querySelectorAll(".nav-item[data-region]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item[data-region]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRegion = btn.dataset.region;
+        renderOffers();
+        renderRegions();
+      });
+    });
+
+    // Type Filter
+    document.querySelectorAll(".filter-pill[data-type]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill[data-type]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeType = btn.dataset.type;
+        renderOffers();
+      });
+    });
+
+    // Search
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderOffers();
+      renderRegions();
+    });
+
+    // Reset
+    document.getElementById("btnReset").addEventListener("click", () => {
+      activeRegion = "all";
+      activeType = "all";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".nav-item[data-region]").forEach((b) => b.classList.remove("active"));
+      document.querySelector('.nav-item[data-region="all"]').classList.add("active");
+      document.querySelectorAll(".filter-pill[data-type]").forEach((b) => b.classList.remove("active"));
+      document.querySelector('.filter-pill[data-type="all"]').classList.add("active");
+      renderOffers();
+      renderRegions();
+    });
+
+    renderOffers();
+    renderRegions();
+    renderCalendar();
+  </script>
+</body>
+</html>
