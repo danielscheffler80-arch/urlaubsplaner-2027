@@ -627,15 +627,15 @@
         <div class="nav-label">Regionen filtern</div>
         <button class="nav-item active" data-region="all">
           <span class="nav-item-left">Alle Regionen</span>
-          <span class="nav-badge mono" id="countAll">13</span>
+          <span class="nav-badge mono" id="countAll">17</span>
         </button>
         <button class="nav-item" data-region="RLP">
           <span class="nav-item-left">Rheinland-Pfalz</span>
-          <span class="nav-badge mono">4</span>
+          <span class="nav-badge mono">5</span>
         </button>
         <button class="nav-item" data-region="FR">
-          <span class="nav-item-left">Frankreich (Elsass)</span>
-          <span class="nav-badge mono">3</span>
+          <span class="nav-item-left">Frankreich (Elsass / Lothringen)</span>
+          <span class="nav-badge mono">5</span>
         </button>
         <button class="nav-item" data-region="BW">
           <span class="nav-item-left">Breisgau / Schwarzwald</span>
@@ -701,7 +701,7 @@
           </div>
           <div class="obsidian-card kpi-card accent-ice">
             <div class="kpi-header"><span>Unterkunfts-Mix</span><span class="kpi-tag ice">3 Typen</span></div>
-            <div class="kpi-value mono">14 Angebote</div>
+            <div class="kpi-value mono">17 Angebote</div>
             <div class="kpi-sub">Ferienhäuser, Airbnbs &amp; Aparthotels/Parks</div>
           </div>
           <div class="obsidian-card kpi-card accent-gold">
@@ -741,7 +741,7 @@
               <button class="filter-pill" data-type="airbnb">Airbnb (gefiltert)</button>
               <button class="filter-pill" data-type="hotel">Aparthotels &amp; Ferienparks</button>
             </div>
-            <div class="mono" style="font-size:12px;color:var(--subtle-foreground)" id="offerCountLabel">14 Angebote</div>
+            <div class="mono" style="font-size:12px;color:var(--subtle-foreground)" id="offerCountLabel">17 Angebote</div>
           </div>
           <div class="offers-grid" id="offersGrid"></div>
         </section>
@@ -787,6 +787,60 @@
 
   <script>
     const offers = [
+      {
+        id: 101,
+        topPick: true,
+        region: "RLP",
+        regionName: "Rheinland-Pfalz · Oberhausen (Südl. Weinstraße)",
+        type: "airbnb",
+        typeLabel: "Airbnb (Euer Favorit)",
+        title: "Ferienhaus „Weinland Life“ (Familien & Paare)",
+        dates: "09.05. – 14.05.2027 (5 Nächte)",
+        price: "Live-Preis auf Airbnb",
+        priceSub: "5 Nächte · 4–5 Gäste",
+        rooms: "3 SZ · Sonnenterrasse · Pkw",
+        pros: "Modernes Haus mit offenem Wohn-/Ess-/Küchenbereich, 3 Schlafzimmern, Klimaanlage im OG & großer Sonnenterrasse mit Blick auf Weinberge & Garten.",
+        cons: "In Oberhausen selbst nur Tankstellen-Shop mit Brötchen; großer Supermarkt erst 3–5 km entfernt in Bad Bergzabern.",
+        activities: "Südpfalz Therme Bad Bergzabern, Burg Berwartstein, Wild- & Wanderpark Silz, Deutsches Weintor & Ausflüge ins nahe Elsass (Wissembourg nur 10 km!).",
+        shopping: "Edeka, Aldi, Lidl, Penny, Netto & dm in Bad Bergzabern (ca. 3–5 km); morgens Brötchen an der Dorf-Tankstelle.",
+        url: "https://www.airbnb.de/rooms/1264155372074442501?check_in=2027-05-09&check_out=2027-05-14&adults=4"
+      },
+      {
+        id: 102,
+        topPick: true,
+        region: "FR",
+        regionName: "Frankreich · Saint-Avold (Grand Est / Lothringen)",
+        type: "airbnb",
+        typeLabel: "Airbnb (Euer Favorit)",
+        title: "Geräumiges & gemütliches Haus – 3 Schlafzimmer",
+        dates: "08.05. – 15.05.2027 (7 Nächte)",
+        price: "Live-Preis auf Airbnb",
+        priceSub: "7 Nächte · 4 Gäste",
+        rooms: "3 SZ · ganzes Haus · 2 Pkw",
+        pros: "3 getrennte Schlafzimmer für euch 4, sehr kurze Anreise direkt hinter der saarländischen Grenze, top Einkaufsmöglichkeiten direkt vor Ort.",
+        cons: "Eher ruhige Kleinstadt-/Grenzregion statt klassischem Hochgebirge oder Meer.",
+        activities: "Abteikirche Saint-Nabor, Warndt-Wald zum Wandern/Radeln, Tagesausflüge nach Saarbrücken (30 Min.) und Metz (Kathedrale & Centre Pompidou, 45 Min.).",
+        shopping: "Sehr stark für Selbstversorger: Großes Centre Commercial Carrefour (Longeville-lès-Saint-Avold), Supermarché Match, Aldi, Lidl & Fresh.",
+        url: "https://www.airbnb.de/rooms/1562543967980268237?adults=4&check_in=2027-05-08&check_out=2027-05-15"
+      },
+      {
+        id: 103,
+        topPick: true,
+        region: "FR",
+        regionName: "Frankreich · Arnaville (Grand Est / Moseltal)",
+        type: "airbnb",
+        typeLabel: "Airbnb (Euer Favorit)",
+        title: "Charmantes Haus • 7 Reisende • Kamine",
+        dates: "08.05. – 15.05.2027 (7 Nächte)",
+        price: "Live-Preis auf Airbnb",
+        priceSub: "7 Nächte · 4 Gäste",
+        rooms: "bis 7 Pers. · Kamine · Haus",
+        pros: "Sehr viel Platz (für bis zu 7 Reisende ausgelegt), gemütliche Kamine, idyllische Lage im Rupt-de-Mad-Tal genau zwischen Metz und Nancy.",
+        cons: "Kleines Dorf ohne großen Supermarkt direkt im Ort – für den Wocheneinkauf 2–10 km fahren.",
+        activities: "Metz (25 km), Nancy mit Place Stanislas (35 km), Pont-à-Mousson (10 km), Rad- & Wanderwege durch das Rupt-de-Mad- und Moseltal.",
+        shopping: "Lidl & Bäckereien im Nachbarort Pagny-sur-Moselle (ca. 2–3 km); große Hypermarchés (Leclerc, Intermarché) in Pont-à-Mousson (ca. 8–10 km).",
+        url: "https://www.airbnb.de/rooms/1791117015379576017?adults=4&check_in=2027-05-08&check_out=2027-05-15"
+      },
       {
         id: 1,
         topPick: true,
