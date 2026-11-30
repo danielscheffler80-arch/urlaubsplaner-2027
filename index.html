@@ -681,6 +681,7 @@
 
         <div class="obsidian-tabs" role="tablist">
           <button class="obsidian-tab active" data-tab="offers">Unterkünfte &amp; Preise</button>
+          <button class="obsidian-tab" data-tab="itinerary">Tagesplanung je Ort</button>
           <button class="obsidian-tab" data-tab="regions">Ausflüge &amp; Einkaufen</button>
           <button class="obsidian-tab" data-tab="calendar">Urlaubsabgleich N &amp; C</button>
         </div>
@@ -746,7 +747,16 @@
           <div class="offers-grid" id="offersGrid"></div>
         </section>
 
-        <!-- TAB 2: REGIONS (Ausflüge & Einkaufen) -->
+        <!-- TAB 2: ITINERARY (Tagesplanung je Ort) -->
+        <section class="obsidian-card hidden" id="tabItinerary">
+          <div class="filter-bar">
+            <div class="filter-pills" id="itineraryPills"></div>
+            <div class="mono" style="font-size:12px;color:var(--mint)" id="itineraryMetaLabel">08.05. – 15.05.2027</div>
+          </div>
+          <div id="itineraryContent" style="padding:18px;display:flex;flex-direction:column;gap:14px;"></div>
+        </section>
+
+        <!-- TAB 3: REGIONS (Ausflüge & Einkaufen) -->
         <section class="obsidian-card hidden" id="tabRegions">
           <div class="card-header">
             <div>
@@ -795,9 +805,10 @@
         type: "airbnb",
         typeLabel: "Airbnb (Euer Favorit)",
         title: "Ferienhaus „Weinland Life“ (Familien & Paare)",
-        dates: "09.05. – 14.05.2027 (5 Nächte)",
-        price: "Live-Preis auf Airbnb",
-        priceSub: "5 Nächte · 4–5 Gäste",
+        dates: "08.05.–15.05. (7 N.) / 09.–14.05. (5 N.)",
+        price: "275–385 € p.P.",
+        pricePerDay: "ca. 54,96 € p.P./Tag",
+        priceSub: "7 N.: 1.539 € ges. (statt 1.643 €) · 5 N.: ~1.100 € · Storno bis 03.05.",
         rooms: "3 SZ · Sonnenterrasse · Pkw",
         pros: "Modernes Haus mit offenem Wohn-/Ess-/Küchenbereich, 3 Schlafzimmern, Klimaanlage im OG & großer Sonnenterrasse mit Blick auf Weinberge & Garten. Top-Events im Mai (Weinfeste & Maifeste direkt in der Region).",
         cons: "In Oberhausen selbst nur Tankstellen-Shop mit Brötchen; großer Supermarkt erst 3–5 km entfernt in Bad Bergzabern. Im Wildpark Silz nur Barzahlung.",
@@ -814,8 +825,9 @@
         typeLabel: "Airbnb (Euer Favorit)",
         title: "Geräumiges & gemütliches Haus – 3 Schlafzimmer",
         dates: "08.05. – 15.05.2027 (7 Nächte)",
-        price: "Live-Preis auf Airbnb",
-        priceSub: "7 Nächte · 4 Gäste",
+        price: "138–263 € p.P.",
+        pricePerDay: "ca. 27,50–37,50 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 550–1.050 € ges. (Richtwert)",
         rooms: "3 SZ · ganzes Haus · 2 Pkw",
         pros: "3 getrennte Schlafzimmer für euch 4, sehr kurze Anreise direkt hinter der saarländischen Grenze, top Einkaufsmöglichkeiten direkt vor Ort.",
         cons: "Eher ruhige Kleinstadt-/Grenzregion statt klassischem Hochgebirge oder Meer.",
@@ -832,8 +844,9 @@
         typeLabel: "Airbnb (Euer Favorit)",
         title: "Charmantes Haus • 7 Reisende • Kamine",
         dates: "08.05. – 15.05.2027 (7 Nächte)",
-        price: "Live-Preis auf Airbnb",
-        priceSub: "7 Nächte · 4 Gäste",
+        price: "150–288 € p.P.",
+        pricePerDay: "ca. 30,00–41,10 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 600–1.150 € ges. (Richtwert)",
         rooms: "bis 7 Pers. · Kamine · Haus",
         pros: "Sehr viel Platz (für bis zu 7 Reisende ausgelegt), gemütliche Kamine, idyllische Lage im Rupt-de-Mad-Tal genau zwischen Metz und Nancy.",
         cons: "Kleines Dorf ohne großen Supermarkt direkt im Ort – für den Wocheneinkauf 2–10 km fahren.",
@@ -850,8 +863,9 @@
         typeLabel: "Ferienhaus",
         title: "Ferienhaus Baumgarten (Enkenbach-Alsenborn)",
         dates: "08.05. – 15.05.2027 (5–7 Nächte)",
-        price: "ca. 130–210 € p.P.",
-        priceSub: "ca. 520–840 € gesamt",
+        price: "113–210 € p.P.",
+        pricePerDay: "ca. 22,50–30,00 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 450–840 € ges.",
         rooms: "3 SZ · 85 m² · 2 Pkw",
         pros: "Frisch renoviert, 3 getrennte Schlafzimmer, Terrasse & Balkon, komplett ausgestattete Küche, sehr ruhige Waldlage.",
         cons: "Kein direkter Strand/Hochgebirge, sondern Mittelgebirge/Wald.",
@@ -868,8 +882,9 @@
         typeLabel: "Ferienhaus",
         title: "Ferienhaus Storchenblick (Bann / Westpfalz)",
         dates: "08.05. – 15.05.2027 (5–7 Nächte)",
-        price: "ca. 140–230 € p.P.",
-        priceSub: "ca. 560–920 € gesamt",
+        price: "120–230 € p.P.",
+        pricePerDay: "ca. 24,00–32,85 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 480–920 € ges.",
         rooms: "3 SZ · 2 Bäder · 110 m²",
         pros: "Freistehendes Bauernhaus mit großem Garten & Terrasse, 2 Bäder (ideal für 4 Personen!), viel Platz für 2 Autos.",
         cons: "Etwas ländlicher gelegen – für größere Ausflüge braucht man das Auto.",
@@ -886,8 +901,9 @@
         typeLabel: "Ferienpark / Bungalow",
         title: "Landal Wirfttal (Eifel) & Landal Sonnenberg (Mosel)",
         dates: "08.05. – 15.05.2027 (5–7 Nächte)",
-        price: "ca. 140–240 € p.P.",
-        priceSub: "ca. 560–960 € gesamt",
+        price: "120–240 € p.P.",
+        pricePerDay: "ca. 24,00–34,30 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 480–960 € ges.",
         rooms: "2–3 SZ · Bungalow + Parkplatz",
         pros: "Sehr gute Infrastruktur, Brötchenservice/Parkshop vor Ort, kostenlose Parkplätze am Haus/Park, feste Buchungsabwicklung.",
         cons: "Ferienpark-Atmosphäre statt Einzelhaus; Bettwäsche/Endreinigung oft extra gebucht.",
@@ -904,8 +920,9 @@
         typeLabel: "Airbnb (Live-Suche 3 SZ)",
         title: "Airbnb Pfälzerwald — Vorgefilterte 3-SZ-Häuser",
         dates: "08.05. – 15.05.2027 (7 Nächte)",
-        price: "ca. 140–270 € p.P.",
-        priceSub: "ca. 560–1.080 € gesamt",
+        price: "125–270 € p.P.",
+        pricePerDay: "ca. 25,00–38,60 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 500–1.080 € ges.",
         rooms: "mind. 3 SZ · 4 Gäste",
         pros: "Direkter Preisvergleich individueller Häuser in Elmstein, Dahn, Trippstadt & Weinstraße; Datum & 3 SZ bereits eingestellt.",
         cons: "Airbnb-Servicegebühr kommt zum Grundpreis hinzu; 2. Parkplatz kurz beim Gastgeber bestätigen.",
@@ -922,8 +939,9 @@
         typeLabel: "Ferienhaus",
         title: "Ferienhaus Vogesenhütte & Vogesenquelle (Soultzeren)",
         dates: "08.05. – 15.05.2027 (5–7 Nächte)",
-        price: "ca. 150–250 € p.P.",
-        priceSub: "ca. 600–1.000 € gesamt",
+        price: "125–250 € p.P.",
+        pricePerDay: "ca. 25,00–35,70 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 500–1.000 € ges.",
         rooms: "3 SZ · Naturgrundstück · 2 Pkw",
         pros: "Wunderschöne Berglage im Munstertal, viel Platz & Privatsphäre, deutschsprachiger Vermieter, ideal für 2 Autos.",
         cons: "Kurvige Bergstraßen; Strom/Heizung bei kühlerem Maiwetter teils nach Verbrauch.",
@@ -940,8 +958,9 @@
         typeLabel: "Airbnb (Live-Suche 3 SZ)",
         title: "Airbnb Elsass — Fachwerkhäuser & Gîtes (3+ SZ)",
         dates: "08.05. – 15.05.2027 (7 Nächte)",
-        price: "ca. 160–290 € p.P.",
-        priceSub: "ca. 640–1.160 € gesamt",
+        price: "140–290 € p.P.",
+        pricePerDay: "ca. 28,00–41,40 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 560–1.160 € ges.",
         rooms: "mind. 3 SZ · 4 Gäste",
         pros: "Große Auswahl an charmanten Fachwerkhäusern & Chalets entlang der Weinstraße und in den Vogesen.",
         cons: "In historischen Dorfzentren (Riquewihr/Colmar) Parkplatz-Situation für 2 Autos vorab prüfen.",
@@ -958,8 +977,9 @@
         typeLabel: "Portal-Übersicht",
         title: "Traum-Ferienwohnungen Elsass (z. B. 1788 Alsace)",
         dates: "08.05. – 17.05.2027 (flexibel)",
-        price: "ca. 135–265 € p.P.",
-        priceSub: "ca. 540–1.060 € gesamt",
+        price: "120–265 € p.P.",
+        pricePerDay: "ca. 24,00–37,85 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 480–1.060 € ges.",
         rooms: "2–3 SZ · Filter „Parkplatz“",
         pros: "Direktkontakt zu privaten Gastgebern, oft ohne hohe Portal-Servicegebühren; viele Objekte in Châtenois/Soultzeren.",
         cons: "Verfügbarkeit für exakt 08.–15.05.2027 muss im Objektkalender geprüft werden.",
@@ -976,8 +996,9 @@
         typeLabel: "Ferienpark / Häuser",
         title: "Ferienpark Tennenbronn (Schwarzwald / Schramberg)",
         dates: "08.05. – 15.05.2027 (5–7 Nächte)",
-        price: "ca. 140–240 € p.P.",
-        priceSub: "ca. 560–960 € gesamt",
+        price: "120–240 € p.P.",
+        pricePerDay: "ca. 24,00–34,30 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 480–960 € ges.",
         rooms: "2–3 SZ · Küche · 2 Pkw",
         pros: "Ruhige Schwarzwald-Häuser mit voll ausgestatteter Küche, oft inkl. KONUS-Gästekarte (Gratis-ÖPNV), Top-Versorgung im Ort.",
         cons: "Etwas östlicher vom Rheintal (ca. 45–50 Min. bis Freiburg/Breisgau).",
@@ -994,8 +1015,9 @@
         typeLabel: "Aparthotel (2 Apartments)",
         title: "Adagio Aparthotels (z. B. Freiburg / Basel / Straßburg)",
         dates: "08.05. – 15.05.2027 (5–7 Nächte)",
-        price: "ca. 220–320 € p.P.",
-        priceSub: "2 getrennte Studios/Apartments",
+        price: "200–320 € p.P.",
+        pricePerDay: "ca. 40,00–45,70 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 800–1.280 € ges. (2 Apt.)",
         rooms: "2× 2-Pers.-Apt. (mit Küche)",
         pros: "Hotelkomfort + eigene Küchenzeile, extrem flexibel bei 2 getrennten Apartments (ihr + Nicole/Mama separat), optional Frühstück.",
         cons: "Tiefgarage kostet meist extra pro Auto; am oberen Budget-Rand für 7 Nächte (eher für 5 Nächte ideal).",
@@ -1012,8 +1034,9 @@
         typeLabel: "Airbnb (Live-Suche 3 SZ)",
         title: "Airbnb Schwarzwald & Breisgau — 3-SZ-Unterkünfte",
         dates: "08.05. – 15.05.2027 (7 Nächte)",
-        price: "ca. 160–290 € p.P.",
-        priceSub: "ca. 640–1.160 € gesamt",
+        price: "140–290 € p.P.",
+        pricePerDay: "ca. 28,00–41,40 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 560–1.160 € ges.",
         rooms: "mind. 3 SZ · 4 Gäste",
         pros: "Große Auswahl vom Kaiserstuhl über das Münstertal bis in den Hochschwarzwald; ideal für 4 Erwachsene.",
         cons: "Beliebte Mai-Termine (Pfingstwoche) schnell vergriffen.",
@@ -1030,8 +1053,9 @@
         typeLabel: "Ferienhaus (Agence Driemo)",
         title: "DUINHOEK I & VISSERSHUIS 16 (Agence Driemo)",
         dates: "08.05. – 15.05.2027 (5–7 Nächte)",
-        price: "ca. 150–260 € p.P.",
-        priceSub: "ca. 600–1.040 € gesamt",
+        price: "130–260 € p.P.",
+        pricePerDay: "ca. 26,00–37,15 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 520–1.040 € ges.",
         rooms: "3 SZ · Südgarten · Parkplatz",
         pros: "Ruhiges Fischerhaus nahe Naturschutzgebiet Westhoek statt engem Hochhaus-Apartment; Südgarten & Parkplatz inklusive.",
         cons: "Ca. 3 km zum Strand; Bettwäsche/Strom/Endreinigung oft extra; 2. Parkplatz vorab klären.",
@@ -1048,8 +1072,9 @@
         typeLabel: "Airbnb (Live-Suche 3 SZ)",
         title: "Airbnb De Panne & Küste — 3-SZ-Häuser",
         dates: "08.05. – 15.05.2027 (7 Nächte)",
-        price: "ca. 170–290 € p.P.",
-        priceSub: "ca. 680–1.160 € gesamt",
+        price: "145–290 € p.P.",
+        pricePerDay: "ca. 29,00–41,40 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 580–1.160 € ges.",
         rooms: "mind. 3 SZ · 4 Gäste",
         pros: "Oft inkl. Bettwäsche & Nebenkosten im Endpreis; gute Alternative zu klassischen Agentur-Apartments.",
         cons: "Parken in Strandnähe in De Panne ist kostenpflichtig – Filter „Kostenloser Parkplatz“ nutzen.",
@@ -1066,8 +1091,9 @@
         typeLabel: "Aparthotel / Chalet",
         title: "Pfänderglück (Lochau / Vorarlberg) & Airbnb Vorarlberg",
         dates: "08.05. – 15.05.2027 (5–7 Nächte)",
-        price: "ca. 190–320 € p.P.",
-        priceSub: "ca. 760–1.280 € gesamt",
+        price: "170–320 € p.P.",
+        pricePerDay: "ca. 34,00–45,70 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 680–1.280 € ges.",
         rooms: "2–3 SZ · Küche · Alpenblick",
         pros: "Moderne, hochwertige Küchen, Bodensee- & Alpenpanorama, ruhige Mai-Vorsaison, Parken direkt am Haus.",
         cons: "Preislich am oberen Limit (bei 300 € p.P. eher 5–6 Nächte); einige Bergbahnen im Mai in Revision.",
@@ -1084,8 +1110,9 @@
         typeLabel: "Portal-Übersicht (4½-Zi.)",
         title: "Traum-Ferienwohnungen Schweiz (Wallis / Surselva)",
         dates: "08.05. – 15.05.2027 (5–7 Nächte)",
-        price: "ca. 240–420 € p.P.",
-        priceSub: "zzgl. 100–250 CHF Reinigung",
+        price: "213–420 € p.P.",
+        pricePerDay: "ca. 42,50–60,00 € p.P./Tag",
+        priceSub: "5–7 N.: ca. 850–1.680 € + 100–250 CHF Rein.",
         rooms: "4½-Zi. (= 3 SZ in CH)",
         pros: "Mai-Zwischensaison ist in CH deutlich günstiger als Sommer/Winter; grandiose Bergwelt.",
         cons: "Hohe Nebenkosten (Reinigung/Kurtaxe) & teure Supermärkte für Selbstversorger – sprengt 300 € p.P. schnell.",
@@ -1170,6 +1197,152 @@
       { id: 9, range: "25.12.27 – 02.01.28", persons: "Nicole & Claudia", days: "9 Tage (Weihnachten & Neujahr)", match: true, note: "Silvester-Match (bei Nicole bereits genehmigt)." }
     ];
 
+    const itineraries = [
+      {
+        id: "weinland",
+        label: "Oberhausen (Weinland Life)",
+        subtitle: "Südliche Weinstraße · 08.05.–15.05.2027 (oder 09.–14.05.) · 1.539 € / 7 N. (~385 € p.P.)",
+        days: [
+          { day: "Tag 1 · Sa 08.05.", title: "Anreise, Ersteinkauf & Weinberge", desc: "Check-in in Oberhausen, Großeinkauf bei Edeka/Aldi/Lidl in Bad Bergzabern (3–5 km), abends Ankommen auf der Sonnenterrasse." },
+          { day: "Tag 2 · So 09.05.", title: "Maifest / Weinfest & Spaziergang", desc: "Frische Brötchen von der Dorf-Tankstelle, Spaziergang durch die blühenden Weinberge und Besuch eines lokalen Maifests / Winzerausschanks an der Südlichen Weinstraße." },
+          { day: "Tag 3 · Mo 10.05.", title: "Wild- & Wanderpark Silz (9,50 €)", desc: "Vormittags nach Silz (ca. 10 Min.): 11:00 Uhr Wolfsfütterung miterleben, freilaufendes Dam- & Rotwild sehen (Achtung: nur Barzahlung, keine Hunde)." },
+          { day: "Tag 4 · Di 11.05.", title: "Entspannung in der Südpfalz Therme (17,50 €)", desc: "Wellness-Tag in Bad Bergzabern: Thermal-Badelandschaft (Tageskarte 17,50 € p.P., mit Sauna 28,50 €). Abends selbst kochen oder Pfälzer Wein genießen." },
+          { day: "Tag 5 · Mi 12.05.", title: "Elsass-Ausflug: Wissembourg (15 Min.)", desc: "Über das Deutsche Weintor in Schweigen-Rechtenbach rüber nach Wissembourg/Elsass (10–12 km): Fachwerkviertel Le Bruch, Abteikirche, Eclair & Baguette holen." },
+          { day: "Tag 6 · Do 13.05.", title: "Burg Berwartstein & Kleine Kalmit", desc: "Felsenburg Berwartstein bei Erlenbach besichtigen, danach Panoramablick über die Rheinebene an der Kleinen Kalmit & Winzer-Direktverkauf." },
+          { day: "Tag 7 · Fr/Sa 14./15.05.", title: "Wochenmarkt Wissembourg (Sa) & Rückfahrt", desc: "Falls ihr bis Sa bleibt: 09:00 Uhr über den deutsch-französischen Wochenmarkt in Wissembourg schlendern (Käse & Brot für zu Hause), danach entspannte Heimfahrt." }
+        ]
+      },
+      {
+        id: "saintavold",
+        label: "Saint-Avold (Frankreich)",
+        subtitle: "Grand Est / Lothringen · 08.05.–15.05.2027 (7 Nächte) · Kurze Anreise",
+        days: [
+          { day: "Tag 1 · Sa 08.05.", title: "Anreise & Großeinkauf Carrefour", desc: "Ankunft im 3-SZ-Haus, Großeinkauf im Centre Commercial Carrefour (Longeville-lès-Saint-Avold) oder Supermarché Match." },
+          { day: "Tag 2 · So 09.05.", title: "Saint-Avold Altstadt & Abteikirche", desc: "Gemütlicher Start mit frischen Croissants, Besuch der Abteikirche Saint-Nabor (3 Zwiebeltürme) und Spaziergang im Stadtpark Parc de la Houve." },
+          { day: "Tag 3 · Mo 10.05.", title: "Tagesausflug Metz (45 Min.)", desc: "Kathedrale Saint-Étienne (Chagall-Fenster), Centre Pompidou-Metz, Altstadtgassen & Moselpromenade." },
+          { day: "Tag 4 · Di 11.05.", title: "Natur & Ruhe im Warndt-Wald", desc: "Wanderung oder Radtour durch die waldreiche Grenzregion Warndt; nachmittags Relaxen im Haus." },
+          { day: "Tag 5 · Mi 12.05.", title: "Tagesausflug Saarbrücken (30 Min.)", desc: "Bummel über den St. Johanner Markt, Saarbrücker Schloss und Shopping/Kaffee in der Landeshauptstadt." },
+          { day: "Tag 6 · Do 13.05.", title: "Gedenkstätte & Basilika", desc: "Besuch der Basilika Notre-Dame de Bon Secours sowie des beeindruckenden St. Avold American Cemetery & Memorial; abends französisches Abendessen selbst kochen." },
+          { day: "Tag 7 · Fr/Sa 14./15.05.", title: "Frühstück & Heimreise", desc: "Letzter Besuch bei Fresh / Match für französische Spezialitäten (Käse, Wein) und kurze Rückfahrt." }
+        ]
+      },
+      {
+        id: "arnaville",
+        label: "Arnaville (Moseltal FR)",
+        subtitle: "Grand Est / zwischen Metz & Nancy · 08.05.–15.05.2027 (7 Nächte)",
+        days: [
+          { day: "Tag 1 · Sa 08.05.", title: "Anreise & Einkauf in Pagny/Pont-à-Mousson", desc: "Bezug des geräumigen Kaminhauses; Einkauf bei Lidl in Pagny-sur-Moselle (2–3 km) oder Leclerc in Pont-à-Mousson (8 km)." },
+          { day: "Tag 2 · So 09.05.", title: "Rupt-de-Mad-Tal & La Maison Éclusière", desc: "Entspannte Talwanderung direkt ab Arnaville durch das grüne Rupt-de-Mad-Tal, abends Kaminfeuer im Haus." },
+          { day: "Tag 3 · Mo 10.05.", title: "Tagesausflug Nancy (35 km)", desc: "UNESCO-Welterbe Place Stanislas, Parc de la Pépinière und Jugendstil-Viertel (Musée de l'École de Nancy)." },
+          { day: "Tag 4 · Di 11.05.", title: "Pont-à-Mousson & Moselpromenade", desc: "Nur 10 km entfernt: Renaissance-Arkadenplatz Place Duroc, Abtei Prémontré und Spaziergang entlang der Mosel." },
+          { day: "Tag 5 · Mi 12.05.", title: "Tagesausflug Metz (25 km)", desc: "Historische Altstadt, Kathedrale von Metz, Markthalle (Marché Couvert) für frische Delikatessen zum Selbstkochen." },
+          { day: "Tag 6 · Do 13.05.", title: "Mittelalter-Dorf Gorze & Radtour", desc: "Abtei im Nachbarort Gorze (5 km) oder flache Radtour auf den Treidelpfaden entlang des Moselkanals." },
+          { day: "Tag 7 · Fr/Sa 14./15.05.", title: "Abreise", desc: "Ausklang beim Frühstück, Koffer packen und Rückfahrt mit beiden Autos." }
+        ]
+      },
+      {
+        id: "pfaelzerwald",
+        label: "Pfälzerwald (Baumgarten / Bann)",
+        subtitle: "Rheinland-Pfalz · 08.05.–15.05.2027 · Preis-Leistungs-Sieger",
+        days: [
+          { day: "Tag 1 · Sa 08.05.", title: "Anreise & Einkauf vor Ort", desc: "Bezug des Ferienhauses (3 SZ, 2 Autos am Haus), Einkauf bei Wasgau/Rewe/Kaufland (Enkenbach oder Landstuhl)." },
+          { day: "Tag 2 · So 09.05.", title: "Waldtour direkt ab Haustür", desc: "Wanderung durch den Naturpark Pfälzerwald inkl. Einkehr in einer traditionellen Pfälzerwald-Hütte." },
+          { day: "Tag 3 · Mo 10.05.", title: "Burg Trifels (6,00 €) & Annweiler", desc: "Reichsburg Trifels (Eintritt 6,00 € Erw., 5,00 € erm.) mit Blick über das Wasgau, danach Altstadt von Annweiler." },
+          { day: "Tag 4 · Di 11.05.", title: "Dahner Felsenland & Teufelstisch", desc: "Spektakuläre rote Sandsteinfelsen, Burg Altdahn und Fotostopp am Teufelstisch in Hinterweidenthal." },
+          { day: "Tag 5 · Mi 12.05.", title: "Deutsche Weinstraße & Neustadt", desc: "Ausflug nach Neustadt a. d. Weinstraße, Hambacher Schloss und Weinverkauf direkt beim Winzer." },
+          { day: "Tag 6 · Do 13.05.", title: "Kaiserslautern Gartenschau / Nanstein", desc: "Je nach Standort: Gartenschau Kaiserslautern oder Burgruine Nanstein in Landstuhl; abends Grillen auf der Terrasse." },
+          { day: "Tag 7 · Fr/Sa 14./15.05.", title: "Frühstück & Heimfahrt", desc: "Bäckerbesuch im Ort, entspannte Rückreise." }
+        ]
+      },
+      {
+        id: "elsass",
+        label: "Elsass & Vogesen (Soultzeren)",
+        subtitle: "Frankreich · 08.05.–15.05.2027 · Vogesenhütte / -quelle",
+        days: [
+          { day: "Tag 1 · Sa 08.05.", title: "Anreise & Einkauf in Munster", desc: "Ankunft im Munstertal, Großeinkauf bei Super U / Intermarché in Munster (4–5 km) + Baguette in der Boulangerie Schaffhauser." },
+          { day: "Tag 2 · So 09.05.", title: "Hochvogesen & Route des Crêtes", desc: "Panoramafahrt über den Col de la Schlucht zum Lac Blanc, kurze Höhenwanderung mit Blick bis zu den Alpen." },
+          { day: "Tag 3 · Mo 10.05.", title: "Colmar („Klein-Venedig“, 25 Min.)", desc: "Malerische Fachwerk-Altstadt, Markthalle Colmar, Bootsfahrt durch Klein-Venedig und Flammkuchen-Abend." },
+          { day: "Tag 4 · Di 11.05.", title: "Hohkönigsburg (12,00 €) & Riquewihr", desc: "Château du Haut-Koenigsbourg (Eintritt 12,00 € Erw.), danach Bummel durch das berühmte Weindorf Riquewihr." },
+          { day: "Tag 5 · Mi 12.05.", title: "Kaysersberg & Weinstraße", desc: "Kaysersberg (Geburtsort Albert Schweitzers), Weinberge & Käseverkostung (Munsterkäse) in einer Käserei." },
+          { day: "Tag 6 · Do 13.05.", title: "Munstertal-Ruhetag & Bergwasser", desc: "Spaziergang direkt ab Soultzeren, sonniger Nachmittag am Ferienhaus mit selbst gekochtem Elsässer Menü." },
+          { day: "Tag 7 · Fr/Sa 14./15.05.", title: "Abreise", desc: "Frische Croissants bei Schaffhauser holen und Heimfahrt." }
+        ]
+      },
+      {
+        id: "schwarzwald",
+        label: "Schwarzwald & Breisgau",
+        subtitle: "Tennenbronn / Freiburg · 08.05.–15.05.2027 · Wärmstes Mai-Klima",
+        days: [
+          { day: "Tag 1 · Sa 08.05.", title: "Anreise & EDEKA Haas vor Ort", desc: "Check-in im Ferienpark Tennenbronn (oder Apartment in Freiburg), Einkauf bei EDEKA Haas & Bäckerei Menrad/Brantner." },
+          { day: "Tag 2 · So 09.05.", title: "Triberger Wasserfälle (9,00 €)", desc: "Deutschlands höchste Wasserfälle (Triberg-Card 9,00 € Erw. / 8,50 € mit Gästekarte inkl. Schwarzwaldmuseum) & Kuckucksuhren." },
+          { day: "Tag 3 · Mo 10.05.", title: "Freilichtmuseum Vogtsbauernhof (13,00 €)", desc: "Historische Schwarzwaldhöfe in Gutach entdecken (13,00 € Erw.), nachmittags Kaffee & Schwarzwälder Kirschtorte." },
+          { day: "Tag 4 · Di 11.05.", title: "Freiburg im Breisgau & Schauinsland", desc: "Freiburger Münster, Bächle, Altstadt-Bummel und optional Fahrt auf den Hausberg Schauinsland." },
+          { day: "Tag 5 · Mi 12.05.", title: "Kaiserstuhl-Weinberge", desc: "Ausflug ins warme Weinbaugebiet Kaiserstuhl (Vogtsburg/Endingen), leichte Weinbergwanderung & Hofladen-Einkauf." },
+          { day: "Tag 6 · Do 13.05.", title: "Titisee oder Schramberg Burgen", desc: "Entweder entspannter Tag am Titisee oder Burgen-Tour rund um Schramberg; abends gemütlich im Haus kochen." },
+          { day: "Tag 7 · Fr/Sa 14./15.05.", title: "Heimreise", desc: "Frühstück, Rückgabe und Heimfahrt." }
+        ]
+      },
+      {
+        id: "depanne",
+        label: "De Panne (Belgien · Nordsee)",
+        subtitle: "Nicoles Vorschlag · Agence Driemo · 08.05.–15.05.2027",
+        days: [
+          { day: "Tag 1 · Sa 08.05.", title: "Anreise & Einkauf auf der Zeelaan", desc: "Bezug von Duinhoek I / Haus in De Panne, Einkauf bei Proxy Delhaize (auch sonntags offen!) und erster Strandspaziergang." },
+          { day: "Tag 2 · So 09.05.", title: "Naturschutzgebiet De Westhoek", desc: "Frische Brötchen von De Warme Bakker (sonntags offen!), Wanderung durch die riesige Dünenlandschaft direkt am Meer." },
+          { day: "Tag 3 · Mo 10.05.", title: "Kusttram-Tour (9,00 € Tagesticket)", desc: "Autos stehen lassen! Mit der Küstenstraßenbahn (De Lijn 24h-Ticket 9,00 € p.P.) nach Oostende oder Nieuwpoort." },
+          { day: "Tag 4 · Di 11.05.", title: "Tagesausflug Brügge (45 Min.)", desc: "Parken im Interparking Station Zand (ca. 15–25 €/Tag), Grachtenfahrt, Belfried, belgische Waffeln & Pralinen." },
+          { day: "Tag 5 · Mi 12.05.", title: "Strandtag & Dünkirchen (FR, 20 Min.)", desc: "Vormittags Nordseeluft & Strandsegler beobachten, nachmittags kurzer Sprung über die Grenze nach Frankreich zum Einkaufen." },
+          { day: "Tag 6 · Do 13.05.", title: "Veurne & Küsten-Radtour", desc: "Historischer Marktplatz im nahen Veurne, nachmittags Kaffeepause am Strand-Boulevard." },
+          { day: "Tag 7 · Fr/Sa 14./15.05.", title: "Abreise", desc: "Letzter Blick aufs Meer, Schlüsselabgabe bei Agence Driemo und Rückfahrt." }
+        ]
+      },
+      {
+        id: "vorarlberg",
+        label: "Vorarlberg (Österreich)",
+        subtitle: "Bodensee & Bregenzerwald · 08.05.–15.05.2027",
+        days: [
+          { day: "Tag 1 · Sa 08.05.", title: "Anreise & Einkauf in Lochau/Bregenz", desc: "Ankunft im Pfänderglück, Einkauf bei Sutterlüty oder Spar (regionale Bergkäse-Theke!)." },
+          { day: "Tag 2 · So 09.05.", title: "Pfänderbahn Bregenz (19,00 €)", desc: "Berg- & Talfahrt auf den Pfänder (19,00 € Erw., 18,00 € ab 65 J.), Alpenwildpark & Panoramablick über den gesamten Bodensee." },
+          { day: "Tag 3 · Mo 10.05.", title: "Inselstadt Lindau (15 Min.)", desc: "Spaziergang durch die historische Insel-Altstadt von Lindau, Hafeneinfahrt mit Bayerischem Löwen & Leuchtturm." },
+          { day: "Tag 4 · Di 11.05.", title: "Bregenzerwald & KäseStraße", desc: "Fahrt durch die grünen Täler des Bregenzerwalds, Besuch einer Sennerei (Bergkäse für das Abendessen mitnehmen)." },
+          { day: "Tag 5 · Mi 12.05.", title: "Bodensee-Schifffahrt & Seepromenade", desc: "Schiffstour ab Bregenz über den Bodensee, Bummel entlang der Bregenzer Seepromenade." },
+          { day: "Tag 6 · Do 13.05.", title: "Rappenlochschlucht (Dornbirn)", desc: "Leichte Wanderung durch eine der größten Schluchten Mitteleuropas (kostenfrei) und Ausklang auf der Terrasse." },
+          { day: "Tag 7 · Fr/Sa 14./15.05.", title: "Abreise", desc: "Frühstück mit Alpenblick und Rückfahrt." }
+        ]
+      }
+    ];
+
+    let activeItinerary = "weinland";
+
+    function renderItinerary() {
+      const pills = document.getElementById("itineraryPills");
+      const content = document.getElementById("itineraryContent");
+      const meta = document.getElementById("itineraryMetaLabel");
+
+      pills.innerHTML = itineraries.map((it) => `
+        <button class="filter-pill ${it.id === activeItinerary ? "active" : ""}" data-it="${it.id}">${it.label}</button>
+      `).join("");
+
+      const current = itineraries.find((it) => it.id === activeItinerary) || itineraries[0];
+      meta.textContent = current.subtitle;
+
+      content.innerHTML = current.days.map((d) => `
+        <div class="offer-card" style="padding:13px 16px;gap:6px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span class="type-badge type-house mono">${d.day}</span>
+            <strong style="font-size:14px;color:var(--foreground);flex:1;">${d.title}</strong>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted-foreground);line-height:1.5;margin-top:4px;">${d.desc}</div>
+        </div>
+      `).join("");
+
+      pills.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeItinerary = btn.dataset.it;
+          renderItinerary();
+        });
+      });
+    }
     let activeRegion = "all";
     let activeType = "all";
     let searchQuery = "";
@@ -1210,9 +1383,10 @@
                 <div class="meta-val mono">${o.dates}</div>
               </div>
               <div>
-                <div class="meta-label">Richtpreis</div>
+                <div class="meta-label">Preis (5–7 Nächte)</div>
                 <div class="meta-val mono" style="color:var(--mint)">${o.price}</div>
-                <div style="font-size:11px;color:var(--subtle-foreground)" class="mono">${o.priceSub}</div>
+                <div style="font-size:11.5px;color:var(--ice);font-weight:600;margin-top:2px" class="mono">${o.pricePerDay}</div>
+                <div style="font-size:10.5px;color:var(--subtle-foreground);margin-top:2px" class="mono">${o.priceSub}</div>
               </div>
               <div>
                 <div class="meta-label">Platz &amp; Pkw</div>
@@ -1296,6 +1470,7 @@
 
     // Tabs
     const tabOffers = document.getElementById("tabOffers");
+    const tabItinerary = document.getElementById("tabItinerary");
     const tabRegions = document.getElementById("tabRegions");
     const tabCalendar = document.getElementById("tabCalendar");
 
@@ -1305,6 +1480,7 @@
         tab.classList.add("active");
         const target = tab.dataset.tab;
         tabOffers.classList.toggle("hidden", target !== "offers");
+        tabItinerary.classList.toggle("hidden", target !== "itinerary");
         tabRegions.classList.toggle("hidden", target !== "regions");
         tabCalendar.classList.toggle("hidden", target !== "calendar");
       });
@@ -1353,6 +1529,7 @@
     });
 
     renderOffers();
+    renderItinerary();
     renderRegions();
     renderCalendar();
   </script>
