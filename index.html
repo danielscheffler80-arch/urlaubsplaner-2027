@@ -739,12 +739,40 @@
             <div class="filter-pills" id="typeFilters">
               <button class="filter-pill active" data-type="all">Alle Typen</button>
               <button class="filter-pill" data-type="house">Ferienhäuser</button>
-              <button class="filter-pill" data-type="airbnb">Airbnb (gefiltert)</button>
-              <button class="filter-pill" data-type="hotel">Aparthotels &amp; Ferienparks</button>
+              <button class="filter-pill" data-type="airbnb">Airbnb</button>
+              <button class="filter-pill" data-type="hotel">Aparthotels &amp; Parks</button>
             </div>
-            <div class="mono" style="font-size:12px;color:var(--subtle-foreground)" id="offerCountLabel">17 Angebote</div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <select id="sortSelect" class="obsidian-btn" style="background:var(--surface-input);color:var(--foreground);padding:5px 10px;font-size:12px;">
+                <option value="rec">Sortierung: Meine Empfehlung</option>
+                <option value="stay">Sortierung: Nur Unterkunft p.P. (günstigste)</option>
+                <option value="total">Sortierung: Gesamtpaket p.P. (Unterk.+Sprit+Essen+Eintritte)</option>
+              </select>
+              <div class="filter-pills" id="viewToggle">
+                <button class="filter-pill active" data-layout="table">Tabelle</button>
+                <button class="filter-pill" data-layout="cards">Karten</button>
+              </div>
+              <div class="mono" style="font-size:12px;color:var(--subtle-foreground)" id="offerCountLabel">17 Angebote</div>
+            </div>
           </div>
-          <div class="offers-grid" id="offersGrid"></div>
+          <div class="table-wrap" id="offersTableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Angebot &amp; Region</th>
+                  <th>Zeitraum &amp; Platz</th>
+                  <th>Unterkunft p.P.</th>
+                  <th>Sprit p.P. (2+1 Pkw)</th>
+                  <th>Verpflegung &amp; Eintritte</th>
+                  <th>Gesamt p.P. (5–7 T.)</th>
+                  <th>Aktion</th>
+                </tr>
+              </thead>
+              <tbody id="offersTableBody"></tbody>
+            </table>
+          </div>
+          <div class="offers-grid hidden" id="offersGrid"></div>
         </section>
 
         <!-- TAB 2: ITINERARY & COSTS (Tagesplanung & Gesamtkalkulation) -->
@@ -821,6 +849,7 @@
     const offers = [
       {
         id: 101,
+        recRank: 3, stayMin: 275, stayMax: 385, fuelPP: 51, foodMin: 100, foodMax: 140, ticketsPP: 45, totalMin: 471, totalMax: 621,
         topPick: true,
         region: "RLP",
         regionName: "Rheinland-Pfalz · Oberhausen (Südl. Weinstraße)",
@@ -840,6 +869,7 @@
       },
       {
         id: 102,
+        recRank: 6, stayMin: 138, stayMax: 263, fuelPP: 54, foodMin: 100, foodMax: 140, ticketsPP: 25, totalMin: 317, totalMax: 482,
         topPick: true,
         region: "FR",
         regionName: "Frankreich · Saint-Avold (Grand Est / Lothringen)",
@@ -859,6 +889,7 @@
       },
       {
         id: 103,
+        recRank: 7, stayMin: 150, stayMax: 288, fuelPP: 57, foodMin: 100, foodMax: 140, ticketsPP: 30, totalMin: 337, totalMax: 515,
         topPick: true,
         region: "FR",
         regionName: "Frankreich · Arnaville (Grand Est / Moseltal)",
@@ -878,6 +909,7 @@
       },
       {
         id: 1,
+        recRank: 1, stayMin: 113, stayMax: 210, fuelPP: 51, foodMin: 100, foodMax: 140, ticketsPP: 25, totalMin: 289, totalMax: 426,
         topPick: true,
         region: "RLP",
         regionName: "Rheinland-Pfalz · Pfälzerwald",
@@ -897,6 +929,7 @@
       },
       {
         id: 2,
+        recRank: 2, stayMin: 120, stayMax: 230, fuelPP: 51, foodMin: 100, foodMax: 140, ticketsPP: 25, totalMin: 296, totalMax: 446,
         topPick: true,
         region: "RLP",
         regionName: "Rheinland-Pfalz · Pfälzerwald",
@@ -916,6 +949,7 @@
       },
       {
         id: 3,
+        recRank: 8, stayMin: 120, stayMax: 240, fuelPP: 48, foodMin: 100, foodMax: 140, ticketsPP: 25, totalMin: 293, totalMax: 453,
         topPick: false,
         region: "RLP",
         regionName: "Rheinland-Pfalz · Eifel & Mosel",
@@ -935,6 +969,7 @@
       },
       {
         id: 4,
+        recRank: 10, stayMin: 125, stayMax: 270, fuelPP: 51, foodMin: 100, foodMax: 140, ticketsPP: 25, totalMin: 301, totalMax: 486,
         topPick: false,
         region: "RLP",
         regionName: "Rheinland-Pfalz · Pfälzerwald",
@@ -954,6 +989,7 @@
       },
       {
         id: 5,
+        recRank: 4, stayMin: 125, stayMax: 250, fuelPP: 69, foodMin: 100, foodMax: 140, ticketsPP: 37, totalMin: 331, totalMax: 496,
         topPick: true,
         region: "FR",
         regionName: "Frankreich · Elsass / Vogesen",
@@ -973,6 +1009,7 @@
       },
       {
         id: 6,
+        recRank: 12, stayMin: 140, stayMax: 290, fuelPP: 69, foodMin: 100, foodMax: 140, ticketsPP: 37, totalMin: 346, totalMax: 536,
         topPick: false,
         region: "FR",
         regionName: "Frankreich · Elsass",
@@ -992,6 +1029,7 @@
       },
       {
         id: 7,
+        recRank: 11, stayMin: 120, stayMax: 265, fuelPP: 69, foodMin: 100, foodMax: 140, ticketsPP: 37, totalMin: 326, totalMax: 511,
         topPick: false,
         region: "FR",
         regionName: "Frankreich · Elsass & Vogesen",
@@ -1011,6 +1049,7 @@
       },
       {
         id: 8,
+        recRank: 5, stayMin: 120, stayMax: 240, fuelPP: 71, foodMin: 100, foodMax: 140, ticketsPP: 40, totalMin: 331, totalMax: 491,
         topPick: true,
         region: "BW",
         regionName: "Breisgau / Schwarzwald · Tennenbronn",
@@ -1030,6 +1069,7 @@
       },
       {
         id: 9,
+        recRank: 16, stayMin: 200, stayMax: 320, fuelPP: 73, foodMin: 100, foodMax: 140, ticketsPP: 40, totalMin: 413, totalMax: 573,
         topPick: false,
         region: "BW",
         regionName: "Breisgau / Schwarzwald · Freiburg",
@@ -1049,6 +1089,7 @@
       },
       {
         id: 10,
+        recRank: 13, stayMin: 140, stayMax: 290, fuelPP: 71, foodMin: 100, foodMax: 140, ticketsPP: 40, totalMin: 351, totalMax: 541,
         topPick: false,
         region: "BW",
         regionName: "Breisgau / Schwarzwald",
@@ -1068,6 +1109,7 @@
       },
       {
         id: 11,
+        recRank: 9, stayMin: 130, stayMax: 260, fuelPP: 66, foodMin: 100, foodMax: 140, ticketsPP: 39, totalMin: 335, totalMax: 505,
         topPick: false,
         region: "BE",
         regionName: "Belgien · De Panne (Nicoles Tipp)",
@@ -1087,6 +1129,7 @@
       },
       {
         id: 12,
+        recRank: 14, stayMin: 145, stayMax: 290, fuelPP: 66, foodMin: 100, foodMax: 140, ticketsPP: 39, totalMin: 350, totalMax: 535,
         topPick: false,
         region: "BE",
         regionName: "Belgien · De Panne",
@@ -1106,6 +1149,7 @@
       },
       {
         id: 13,
+        recRank: 15, stayMin: 170, stayMax: 320, fuelPP: 90, foodMin: 110, foodMax: 150, ticketsPP: 51, totalMin: 421, totalMax: 611,
         topPick: false,
         region: "AT",
         regionName: "Österreich · Vorarlberg (Bodensee/Bregenzerwald)",
@@ -1125,6 +1169,7 @@
       },
       {
         id: 14,
+        recRank: 17, stayMin: 213, stayMax: 420, fuelPP: 95, foodMin: 175, foodMax: 225, ticketsPP: 50, totalMin: 533, totalMax: 790,
         topPick: false,
         region: "CH",
         regionName: "Schweiz · Wallis / Graubünden",
@@ -1425,8 +1470,12 @@
     }
     let activeRegion = "all";
     let activeType = "all";
+    let activeSort = "rec";
+    let activeLayout = "table";
     let searchQuery = "";
 
+    const offersTableWrap = document.getElementById("offersTableWrap");
+    const offersTableBody = document.getElementById("offersTableBody");
     const offersGrid = document.getElementById("offersGrid");
     const regionsGrid = document.getElementById("regionsGrid");
     const calBody = document.getElementById("calBody");
@@ -1443,7 +1492,61 @@
         return true;
       });
 
+      filtered.sort((a, b) => {
+        if (activeSort === "stay") return a.stayMin - b.stayMin || a.stayMax - b.stayMax;
+        if (activeSort === "total") return a.totalMin - b.totalMin || a.totalMax - b.totalMax;
+        return a.recRank - b.recRank;
+      });
+
       offerCountLabel.textContent = `${filtered.length} Angebot${filtered.length === 1 ? "" : "e"}`;
+
+      offersTableWrap.classList.toggle("hidden", activeLayout !== "table");
+      offersGrid.classList.toggle("hidden", activeLayout !== "cards");
+
+      offersTableBody.innerHTML = filtered.map((o, idx) => {
+        const badgeCls = o.type === "house" ? "type-house" : (o.type === "airbnb" ? "type-airbnb" : "type-hotel");
+        const isTop3 = activeSort === "rec" && o.recRank <= 3;
+        return `
+          <tr class="${isTop3 ? "row-match" : ""}">
+            <td class="mono" style="color:${isTop3 ? "var(--mint)" : "var(--subtle-foreground)"};font-weight:700">${String(idx + 1).padStart(2, "0")}</td>
+            <td style="min-width:250px;max-width:340px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+                <span class="type-badge ${badgeCls}" style="font-size:10px;padding:2px 6px;">${o.typeLabel}</span>
+                ${o.recRank <= 3 ? `<span class="status-chip chip-match" style="font-size:10px;padding:1px 6px;">★ Empfehlung #${o.recRank}</span>` : ""}
+              </div>
+              <div style="font-weight:700;color:var(--foreground);font-size:13.5px;">${o.title}</div>
+              <div style="font-size:11.5px;color:var(--subtle-foreground);margin-bottom:5px;">${o.regionName}</div>
+              <div style="font-size:11.5px;color:var(--muted-foreground);line-height:1.4;"><strong style="color:var(--mint)">+:</strong> ${o.pros}</div>
+              <div style="font-size:11.5px;color:var(--subtle-foreground);line-height:1.4;margin-top:2px;"><strong style="color:var(--gold)">-:</strong> ${o.cons}</div>
+            </td>
+            <td style="min-width:155px;">
+              <div class="mono" style="color:var(--foreground);font-size:12px;font-weight:600">${o.dates}</div>
+              <div class="mono" style="font-size:11.5px;color:var(--subtle-foreground);margin-top:3px;">${o.rooms}</div>
+            </td>
+            <td style="min-width:140px;">
+              <div class="mono" style="color:var(--foreground);font-weight:700;font-size:13px;">${o.stayMin}–${o.stayMax} €</div>
+              <div class="mono" style="color:var(--ice);font-size:11px;margin-top:2px;">${o.pricePerDay}</div>
+              <div class="mono" style="color:var(--subtle-foreground);font-size:10.5px;margin-top:2px;">${o.priceSub}</div>
+            </td>
+            <td class="mono" style="color:var(--ice);font-weight:600;white-space:nowrap;">${o.fuelPP} € p.P.</td>
+            <td style="min-width:145px;">
+              <div class="mono" style="font-size:12px;">Essen: ${o.foodMin}–${o.foodMax} €</div>
+              <div class="mono" style="font-size:12px;color:var(--gold);margin-top:2px;">Eintritte: ${o.ticketsPP} €</div>
+            </td>
+            <td style="min-width:135px;">
+              <div class="mono" style="color:var(--mint);font-weight:700;font-size:14px;">${o.totalMin}–${o.totalMax} €</div>
+              <div class="mono" style="font-size:11px;color:var(--subtle-foreground);margin-top:2px;">ca. ${Math.round(o.totalMin/5)}–${Math.round(o.totalMax/7)} €/Tag</div>
+            </td>
+            <td style="white-space:nowrap;">
+              <a class="obsidian-btn-primary" style="padding:6px 10px;font-size:12px;" href="${o.url}" target="_blank" rel="noopener noreferrer">Öffnen →</a>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      if (filtered.length === 0) {
+        offersTableBody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--subtle-foreground)">Keine passenden Angebote für diesen Filter gefunden.</td></tr>`;
+      }
 
       offersGrid.innerHTML = filtered.map((o) => {
         const badgeCls = o.type === "house" ? "type-house" : (o.type === "airbnb" ? "type-airbnb" : "type-hotel");
@@ -1459,30 +1562,26 @@
 
             <div class="offer-meta">
               <div>
-                <div class="meta-label">Zeitraum</div>
-                <div class="meta-val mono">${o.dates}</div>
-              </div>
-              <div>
-                <div class="meta-label">Preis (5–7 Nächte)</div>
-                <div class="meta-val mono" style="color:var(--mint)">${o.price}</div>
-                <div style="font-size:11.5px;color:var(--ice);font-weight:600;margin-top:2px" class="mono">${o.pricePerDay}</div>
+                <div class="meta-label">Unterkunft (5–7 N.)</div>
+                <div class="meta-val mono" style="color:var(--foreground)">${o.stayMin}–${o.stayMax} € p.P.</div>
+                <div style="font-size:11px;color:var(--ice);font-weight:600;margin-top:2px" class="mono">${o.pricePerDay}</div>
                 <div style="font-size:10.5px;color:var(--subtle-foreground);margin-top:2px" class="mono">${o.priceSub}</div>
               </div>
               <div>
-                <div class="meta-label">Platz &amp; Pkw</div>
-                <div class="meta-val mono">${o.rooms}</div>
+                <div class="meta-label">Gesamtpaket p.P.</div>
+                <div class="meta-val mono" style="color:var(--mint)">${o.totalMin}–${o.totalMax} €</div>
+                <div style="font-size:10.5px;color:var(--subtle-foreground);margin-top:2px" class="mono">Sprit ${o.fuelPP}€ · Essen ${o.foodMin}–${o.foodMax}€ · Eintr. ${o.ticketsPP}€</div>
+              </div>
+              <div>
+                <div class="meta-label">Zeitraum &amp; Pkw</div>
+                <div class="meta-val mono" style="font-size:11.5px;">${o.dates}</div>
+                <div style="font-size:11px;color:var(--subtle-foreground);margin-top:2px" class="mono">${o.rooms}</div>
               </div>
             </div>
 
             <div class="pros-cons">
-              <div class="pro-box">
-                <span class="box-head">Vorteile</span>
-                ${o.pros}
-              </div>
-              <div class="con-box">
-                <span class="box-head">Nachteile / Hinweis</span>
-                ${o.cons}
-              </div>
+              <div class="pro-box"><span class="box-head">Vorteile</span>${o.pros}</div>
+              <div class="con-box"><span class="box-head">Nachteile / Hinweis</span>${o.cons}</div>
             </div>
 
             <div class="local-info">
@@ -1491,10 +1590,8 @@
             </div>
 
             <div class="offer-actions">
-              <span style="font-size:11.5px;color:var(--subtle-foreground)">${o.topPick ? "★ Top-Empfehlung für euch 4" : "Geprüfter Direktlink (HTTP 200)"}</span>
-              <a class="obsidian-btn-primary" href="${o.url}" target="_blank" rel="noopener noreferrer">
-                Angebot öffnen →
-              </a>
+              <span style="font-size:11.5px;color:var(--subtle-foreground)">${o.recRank <= 3 ? `★ Empfehlung #${o.recRank}` : "Geprüfter Direktlink (HTTP 200)"}</span>
+              <a class="obsidian-btn-primary" href="${o.url}" target="_blank" rel="noopener noreferrer">Angebot öffnen →</a>
             </div>
           </article>
         `;
@@ -1583,6 +1680,21 @@
         document.querySelectorAll(".filter-pill[data-type]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         activeType = btn.dataset.type;
+        renderOffers();
+      });
+    });
+
+    // Sort & Layout
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      activeSort = e.target.value;
+      renderOffers();
+    });
+
+    document.querySelectorAll("#viewToggle .filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#viewToggle .filter-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeLayout = btn.dataset.layout;
         renderOffers();
       });
     });
