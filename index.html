@@ -681,7 +681,7 @@
 
         <div class="obsidian-tabs" role="tablist">
           <button class="obsidian-tab active" data-tab="offers">Unterkünfte &amp; Preise</button>
-          <button class="obsidian-tab" data-tab="itinerary">Tagesplanung je Ort</button>
+          <button class="obsidian-tab" data-tab="itinerary">Tagesplanung &amp; Kosten</button>
           <button class="obsidian-tab" data-tab="regions">Ausflüge &amp; Einkaufen</button>
           <button class="obsidian-tab" data-tab="calendar">Urlaubsabgleich N &amp; C</button>
         </div>
@@ -747,13 +747,35 @@
           <div class="offers-grid" id="offersGrid"></div>
         </section>
 
-        <!-- TAB 2: ITINERARY (Tagesplanung je Ort) -->
+        <!-- TAB 2: ITINERARY & COSTS (Tagesplanung & Gesamtkalkulation) -->
         <section class="obsidian-card hidden" id="tabItinerary">
           <div class="filter-bar">
             <div class="filter-pills" id="itineraryPills"></div>
             <div class="mono" style="font-size:12px;color:var(--mint)" id="itineraryMetaLabel">08.05. – 15.05.2027</div>
           </div>
+          <div id="itineraryCostBox" style="padding:18px 18px 0;"></div>
           <div id="itineraryContent" style="padding:18px;display:flex;flex-direction:column;gap:14px;"></div>
+          <div class="card-header" style="border-top:1px solid var(--border);margin-top:6px;">
+            <div>
+              <div class="card-title">Gesamtkalkulation aller 8 Optionen pro Person (5–7 Tage)</div>
+              <div class="card-subtitle">Annahme: Start ab Ruhrgebiet/Dortmund · 2 Autos Hin &amp; Rück + 1 Auto vor Ort (7,5 L/100 km à 1,75 €/L) · Selbstversorgung (~20 €/P./Tag) · Eintrittspreise</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Option / Ziel</th>
+                  <th>Unterkunft p.P.</th>
+                  <th>Sprit p.P. (2+1 Pkw)</th>
+                  <th>Selbstvers. p.P.</th>
+                  <th>Eintritte p.P.</th>
+                  <th>Gesamt p.P. (5–7 T.)</th>
+                </tr>
+              </thead>
+              <tbody id="costComparisonBody"></tbody>
+            </table>
+          </div>
         </section>
 
         <!-- TAB 3: REGIONS (Ausflüge & Einkaufen) -->
@@ -1202,6 +1224,7 @@
         id: "weinland",
         label: "Oberhausen (Weinland Life)",
         subtitle: "Südliche Weinstraße · 08.05.–15.05.2027 (oder 09.–14.05.) · 1.539 € / 7 N. (~385 € p.P.)",
+        costs: { dist: "338 km einfach (ab Dortmund)", fuel_hr: "177 € ges. (44 € p.P.)", fuel_loc: "29 € ges. (7 € p.P., ~220 km)", fuel_pp: "51 €", stay_pp: "275–385 €", food_pp: "100–140 €", tickets_pp: "45 €", tickets_detail: "Therme 17,50 € + Wildpark Silz 9,50 € + Berwartstein/Weinfest ~18 €", total_pp: "471–621 €", total_day: "~89–94 €/Tag" },
         days: [
           { day: "Tag 1 · Sa 08.05.", title: "Anreise, Ersteinkauf & Weinberge", desc: "Check-in in Oberhausen, Großeinkauf bei Edeka/Aldi/Lidl in Bad Bergzabern (3–5 km), abends Ankommen auf der Sonnenterrasse." },
           { day: "Tag 2 · So 09.05.", title: "Maifest / Weinfest & Spaziergang", desc: "Frische Brötchen von der Dorf-Tankstelle, Spaziergang durch die blühenden Weinberge und Besuch eines lokalen Maifests / Winzerausschanks an der Südlichen Weinstraße." },
@@ -1216,6 +1239,7 @@
         id: "saintavold",
         label: "Saint-Avold (Frankreich)",
         subtitle: "Grand Est / Lothringen · 08.05.–15.05.2027 (7 Nächte) · Kurze Anreise",
+        costs: { dist: "353 km einfach (ab Dortmund)", fuel_hr: "185 € ges. (46 € p.P.)", fuel_loc: "32 € ges. (8 € p.P., ~240 km)", fuel_pp: "54 €", stay_pp: "138–263 €", food_pp: "100–140 €", tickets_pp: "25 €", tickets_detail: "Abtei/Gedenkstätte frei + Metz/Saarbrücken Parken & Museum ~25 €", total_pp: "317–482 €", total_day: "~63–69 €/Tag" },
         days: [
           { day: "Tag 1 · Sa 08.05.", title: "Anreise & Großeinkauf Carrefour", desc: "Ankunft im 3-SZ-Haus, Großeinkauf im Centre Commercial Carrefour (Longeville-lès-Saint-Avold) oder Supermarché Match." },
           { day: "Tag 2 · So 09.05.", title: "Saint-Avold Altstadt & Abteikirche", desc: "Gemütlicher Start mit frischen Croissants, Besuch der Abteikirche Saint-Nabor (3 Zwiebeltürme) und Spaziergang im Stadtpark Parc de la Houve." },
@@ -1230,6 +1254,7 @@
         id: "arnaville",
         label: "Arnaville (Moseltal FR)",
         subtitle: "Grand Est / zwischen Metz & Nancy · 08.05.–15.05.2027 (7 Nächte)",
+        costs: { dist: "380 km einfach (ab Dortmund)", fuel_hr: "200 € ges. (50 € p.P.)", fuel_loc: "29 € ges. (7 € p.P., ~220 km)", fuel_pp: "57 €", stay_pp: "150–288 €", food_pp: "100–140 €", tickets_pp: "30 €", tickets_detail: "Centre Pompidou Metz / Museen Nancy & Parken ~30 €", total_pp: "337–515 €", total_day: "~67–74 €/Tag" },
         days: [
           { day: "Tag 1 · Sa 08.05.", title: "Anreise & Einkauf in Pagny/Pont-à-Mousson", desc: "Bezug des geräumigen Kaminhauses; Einkauf bei Lidl in Pagny-sur-Moselle (2–3 km) oder Leclerc in Pont-à-Mousson (8 km)." },
           { day: "Tag 2 · So 09.05.", title: "Rupt-de-Mad-Tal & La Maison Éclusière", desc: "Entspannte Talwanderung direkt ab Arnaville durch das grüne Rupt-de-Mad-Tal, abends Kaminfeuer im Haus." },
@@ -1244,6 +1269,7 @@
         id: "pfaelzerwald",
         label: "Pfälzerwald (Baumgarten / Bann)",
         subtitle: "Rheinland-Pfalz · 08.05.–15.05.2027 · Preis-Leistungs-Sieger",
+        costs: { dist: "325 km einfach (ab Dortmund)", fuel_hr: "171 € ges. (43 € p.P.)", fuel_loc: "30 € ges. (8 € p.P., ~230 km)", fuel_pp: "51 €", stay_pp: "113–230 €", food_pp: "100–140 €", tickets_pp: "25 €", tickets_detail: "Burg Trifels 6 € + Altdahn/Nanstein & Hütten-Puffer ~19 €", total_pp: "289–446 €", total_day: "~58–64 €/Tag" },
         days: [
           { day: "Tag 1 · Sa 08.05.", title: "Anreise & Einkauf vor Ort", desc: "Bezug des Ferienhauses (3 SZ, 2 Autos am Haus), Einkauf bei Wasgau/Rewe/Kaufland (Enkenbach oder Landstuhl)." },
           { day: "Tag 2 · So 09.05.", title: "Waldtour direkt ab Haustür", desc: "Wanderung durch den Naturpark Pfälzerwald inkl. Einkehr in einer traditionellen Pfälzerwald-Hütte." },
@@ -1258,6 +1284,7 @@
         id: "elsass",
         label: "Elsass & Vogesen (Soultzeren)",
         subtitle: "Frankreich · 08.05.–15.05.2027 · Vogesenhütte / -quelle",
+        costs: { dist: "460 km einfach (ab Dortmund)", fuel_hr: "242 € ges. (61 € p.P.)", fuel_loc: "33 € ges. (8 € p.P., ~250 km)", fuel_pp: "69 €", stay_pp: "125–250 €", food_pp: "100–140 €", tickets_pp: "37 €", tickets_detail: "Hohkönigsburg 12 € + Colmar Boot/Parken & Käserei ~25 €", total_pp: "331–496 €", total_day: "~66–71 €/Tag" },
         days: [
           { day: "Tag 1 · Sa 08.05.", title: "Anreise & Einkauf in Munster", desc: "Ankunft im Munstertal, Großeinkauf bei Super U / Intermarché in Munster (4–5 km) + Baguette in der Boulangerie Schaffhauser." },
           { day: "Tag 2 · So 09.05.", title: "Hochvogesen & Route des Crêtes", desc: "Panoramafahrt über den Col de la Schlucht zum Lac Blanc, kurze Höhenwanderung mit Blick bis zu den Alpen." },
@@ -1272,6 +1299,7 @@
         id: "schwarzwald",
         label: "Schwarzwald & Breisgau",
         subtitle: "Tennenbronn / Freiburg · 08.05.–15.05.2027 · Wärmstes Mai-Klima",
+        costs: { dist: "470 km einfach (ab Dortmund)", fuel_hr: "247 € ges. (62 € p.P.)", fuel_loc: "34 € ges. (9 € p.P., ~260 km)", fuel_pp: "71 €", stay_pp: "120–240 €", food_pp: "100–140 €", tickets_pp: "40 €", tickets_detail: "Triberg 9 € + Vogtsbauernhof 13 € + Parken/Schauinsland ~18 €", total_pp: "331–491 €", total_day: "~66–70 €/Tag" },
         days: [
           { day: "Tag 1 · Sa 08.05.", title: "Anreise & EDEKA Haas vor Ort", desc: "Check-in im Ferienpark Tennenbronn (oder Apartment in Freiburg), Einkauf bei EDEKA Haas & Bäckerei Menrad/Brantner." },
           { day: "Tag 2 · So 09.05.", title: "Triberger Wasserfälle (9,00 €)", desc: "Deutschlands höchste Wasserfälle (Triberg-Card 9,00 € Erw. / 8,50 € mit Gästekarte inkl. Schwarzwaldmuseum) & Kuckucksuhren." },
@@ -1286,6 +1314,7 @@
         id: "depanne",
         label: "De Panne (Belgien · Nordsee)",
         subtitle: "Nicoles Vorschlag · Agence Driemo · 08.05.–15.05.2027",
+        costs: { dist: "455 km einfach (ab Dortmund)", fuel_hr: "239 € ges. (60 € p.P.)", fuel_loc: "24 € ges. (6 € p.P., ~180 km)", fuel_pp: "66 €", stay_pp: "130–260 €", food_pp: "100–140 €", tickets_pp: "39 €", tickets_detail: "Kusttram 9 € + Brügge Parken/Grachtenfahrt ~20 € + Puffer 10 €", total_pp: "335–505 €", total_day: "~67–72 €/Tag" },
         days: [
           { day: "Tag 1 · Sa 08.05.", title: "Anreise & Einkauf auf der Zeelaan", desc: "Bezug von Duinhoek I / Haus in De Panne, Einkauf bei Proxy Delhaize (auch sonntags offen!) und erster Strandspaziergang." },
           { day: "Tag 2 · So 09.05.", title: "Naturschutzgebiet De Westhoek", desc: "Frische Brötchen von De Warme Bakker (sonntags offen!), Wanderung durch die riesige Dünenlandschaft direkt am Meer." },
@@ -1300,6 +1329,7 @@
         id: "vorarlberg",
         label: "Vorarlberg (Österreich)",
         subtitle: "Bodensee & Bregenzerwald · 08.05.–15.05.2027",
+        costs: { dist: "584 km einfach (ab Dortmund)", fuel_hr: "307 € + 25 € Vign. (83 € p.P.)", fuel_loc: "26 € ges. (7 € p.P., ~200 km)", fuel_pp: "90 €", stay_pp: "170–320 €", food_pp: "110–150 €", tickets_pp: "51 €", tickets_detail: "Pfänderbahn 19 € + Bodensee-Schiff ~22 € + Sennerei 10 €", total_pp: "421–611 €", total_day: "~84–87 €/Tag" },
         days: [
           { day: "Tag 1 · Sa 08.05.", title: "Anreise & Einkauf in Lochau/Bregenz", desc: "Ankunft im Pfänderglück, Einkauf bei Sutterlüty oder Spar (regionale Bergkäse-Theke!)." },
           { day: "Tag 2 · So 09.05.", title: "Pfänderbahn Bregenz (19,00 €)", desc: "Berg- & Talfahrt auf den Pfänder (19,00 € Erw., 18,00 € ab 65 J.), Alpenwildpark & Panoramablick über den gesamten Bodensee." },
@@ -1316,15 +1346,54 @@
 
     function renderItinerary() {
       const pills = document.getElementById("itineraryPills");
+      const costBox = document.getElementById("itineraryCostBox");
       const content = document.getElementById("itineraryContent");
       const meta = document.getElementById("itineraryMetaLabel");
+      const compBody = document.getElementById("costComparisonBody");
 
       pills.innerHTML = itineraries.map((it) => `
         <button class="filter-pill ${it.id === activeItinerary ? "active" : ""}" data-it="${it.id}">${it.label}</button>
       `).join("");
 
       const current = itineraries.find((it) => it.id === activeItinerary) || itineraries[0];
+      const c = current.costs;
       meta.textContent = current.subtitle;
+
+      costBox.innerHTML = `
+        <div class="offer-card top-pick" style="padding:16px 18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div class="offer-title">Gesamtkalkulation pro Person — ${current.label}</div>
+              <div class="offer-loc">${c.dist} · 2 Autos Hin &amp; Rück + 1 Auto vor Ort · Selbstversorgung &amp; Eintritte</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="mono" style="font-size:20px;font-weight:700;color:var(--mint)">${c.total_pp} <span style="font-size:12px;color:var(--muted-foreground)">p.P.</span></div>
+              <div class="mono" style="font-size:11.5px;color:var(--ice)">${c.total_day} inkl. allem (5–7 Tage)</div>
+            </div>
+          </div>
+          <div class="offer-meta" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px;">
+            <div>
+              <div class="meta-label">Unterkunft (5–7 N.)</div>
+              <div class="meta-val mono">${c.stay_pp} p.P.</div>
+            </div>
+            <div>
+              <div class="meta-label">Sprit (2+1 Autos)</div>
+              <div class="meta-val mono" style="color:var(--ice)">${c.fuel_pp} p.P.</div>
+              <div style="font-size:10.5px;color:var(--subtle-foreground)" class="mono">H/R: ${c.fuel_hr} · Ort: ${c.fuel_loc}</div>
+            </div>
+            <div>
+              <div class="meta-label">Selbstversorgung</div>
+              <div class="meta-val mono">${c.food_pp} p.P.</div>
+              <div style="font-size:10.5px;color:var(--subtle-foreground)" class="mono">ca. 20 €/P./Tag (Supermarkt)</div>
+            </div>
+            <div>
+              <div class="meta-label">Eintrittspreise</div>
+              <div class="meta-val mono" style="color:var(--gold)">${c.tickets_pp} p.P.</div>
+              <div style="font-size:10.5px;color:var(--subtle-foreground)">${c.tickets_detail}</div>
+            </div>
+          </div>
+        </div>
+      `;
 
       content.innerHTML = current.days.map((d) => `
         <div class="offer-card" style="padding:13px 16px;gap:6px;">
@@ -1334,6 +1403,17 @@
           </div>
           <div style="font-size:12.5px;color:var(--muted-foreground);line-height:1.5;margin-top:4px;">${d.desc}</div>
         </div>
+      `).join("");
+
+      compBody.innerHTML = itineraries.map((it) => `
+        <tr class="${it.id === activeItinerary ? "row-match" : ""}" style="cursor:pointer" onclick="activeItinerary='${it.id}';renderItinerary();">
+          <td style="font-weight:600;color:var(--foreground)">${it.label}<div style="font-size:11px;color:var(--subtle-foreground)">${it.costs.dist}</div></td>
+          <td class="mono">${it.costs.stay_pp}</td>
+          <td class="mono" style="color:var(--ice)">${it.costs.fuel_pp}</td>
+          <td class="mono">${it.costs.food_pp}</td>
+          <td class="mono" style="color:var(--gold)">${it.costs.tickets_pp}</td>
+          <td class="mono" style="color:var(--mint);font-weight:700">${it.costs.total_pp}<div style="font-size:11px;color:var(--subtle-foreground);font-weight:400">${it.costs.total_day}</div></td>
+        </tr>
       `).join("");
 
       pills.querySelectorAll(".filter-pill").forEach((btn) => {
